@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "browser": "chrome 158.0.8127.108",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fps_at_start": 52.1,
+    "auto_low_quality": false,
+    "cycles_completed": 3,
+    "picked": 3,
+    "placed": 3,
+    "recycled": 3,
+    "grab_error_mm": [
+      0,
+      0.07,
+      0.04
+    ],
+    "place_error_mm": [
+      0.02,
+      0.22,
+      0
+    ],
+    "max_gap_between_part_and_gripper_mm": 0,
+    "max_carry_distance_from_pick_m": 4.46,
+    "min_gripper_height_while_carrying_m": 0.34,
+    "tray_slots_now": [],
+    "console_errors": [],
+    "screenshots": [
+      "cycle1-B-conveyor-approach",
+      "cycle1-C-lowered-on-part",
+      "cycle1-D-picked-gripper-closed",
+      "cycle1-E-transfer",
+      "cycle1-F-lowering-into-tray",
+      "cycle1-G-placed-gripper-open",
+      "cycle1-H-returning",
+      "cycle2-A-home",
+      "cycle2-B-conveyor-approach",
+      "cycle2-C-lowered-on-part",
+      "cycle2-D-picked-gripper-closed",
+      "cycle2-E-transfer",
+      "cycle2-F-lowering-into-tray",
+      "cycle2-G-placed-gripper-open",
+      "cycle2-H-returning"
+    ],
+    "elapsed_s": 50.2
+  },
+  "timeline_sample": [
+    {
+      "t": 0,
+      "seg": 1,
+      "label": "Moving",
+      "cycles": 0,
+      "picked": 0,
+      "placed": 0
+    },
+    {
+      "t": 2.8,
+      "seg": 2,
+      "label": "Picking",
+      "cycles": 0,
+      "picked": 0,
+      "placed": 0
+    },
+    {
+      "t": 5.1,
+      "seg": 5,
+      "label": "Carrying",
+      "cycles": 0,
+      "picked": 1,
+      "placed": 0
+    },
+    {
+      "t": 7.2,
+      "seg": 6,
+      "label": "Placing",
+      "cycles": 0,
+      "picked": 1,
+      "placed": 0
+    },
+    {
+      "t": 9.6,
+      "seg": 8,
+      "label": "Placing",
+      "cycles": 0,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 11.5,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 0,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 13.3,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 0,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 15.4,
+      "seg": 0,
+      "label": "Idle",
+      "cycles": 1,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 17.3,
+      "seg": 1,
+      "label": "Moving",
+      "cycles": 1,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 19.3,
+      "seg": 1,
+      "label": "Moving",
+      "cycles": 1,
+      "picked": 1,
+      "placed": 1
+    },
+    {
+      "t": 22.1,
+      "seg": 4,
+      "label": "Carrying",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 1
+    },
+    {
+      "t": 24.3,
+      "seg": 5,
+      "label": "Carrying",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 1
+    },
+    {
+      "t": 26.4,
+      "seg": 7,
+      "label": "Placing",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 1
+    },
+    {
+      "t": 28.8,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 30.7,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 32.5,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 1,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 34.4,
+      "seg": 1,
+      "label": "Moving",
+      "cycles": 2,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 36.3,
+      "seg": 1,
+      "label": "Moving",
+      "cycles": 2,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 38.2,
+      "seg": 2,
+      "label": "Picking",
+      "cycles": 2,
+      "picked": 2,
+      "placed": 2
+    },
+    {
+      "t": 40.1,
+      "seg": 4,
+      "label": "Carrying",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 2
+    },
+    {
+      "t": 41.9,
+      "seg": 5,
+      "label": "Carrying",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 2
+    },
+    {
+      "t": 43.8,
+      "seg": 7,
+      "label": "Placing",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 2
+    },
+    {
+      "t": 45.7,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 3
+    },
+    {
+      "t": 47.6,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 3
+    },
+    {
+      "t": 49.5,
+      "seg": 9,
+      "label": "Returning",
+      "cycles": 2,
+      "picked": 3,
+      "placed": 3
+    }
+  ]
+}
