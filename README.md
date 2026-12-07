@@ -59,7 +59,7 @@ recommendations are then applied to forks of the true simulator to check which o
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Factory simulator<br/>known ground truth] --> B[Ingestion<br/>DuckDB]
   B --> C[Causal discovery<br/>own PC1+MCI + bootstrap]
   C --> D[Structural causal model]
@@ -77,9 +77,10 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  P((Coolant pressure<br/>root cause)) --> M((Motor current)) --> F((Failure))
-  M --> T((Temperature<br/>symptom))
-  T -. correlated, not causal .- F
+  P["Coolant pressure<br/>(root cause)"] --> M["Motor current"]
+  M --> F["Failure"]
+  M --> T["Temperature<br/>(symptom)"]
+  T -. "correlated, not causal" .- F
 ```
 
 Backend packages (`backend/causaltwin/`): `simulator`, `ingestion`, `discovery`, `scm`, `whatif`, `recommender`, `safety`, `baseline`,
