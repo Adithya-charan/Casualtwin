@@ -38,4 +38,5 @@ def production_config(data_dir: str) -> Any:
         llm_hf_model_path="",
         llm_adapter_path="",
         pause_without_viewers=True,
+        lock_admin=True,
     )

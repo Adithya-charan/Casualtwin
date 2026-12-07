@@ -236,6 +236,12 @@ def create_app(
             raise HTTPException(503, f"model is {s.status}; try again shortly")
         return s
 
+    def admin() -> None:
+        if cfg.lock_admin:
+            raise HTTPException(403, "This action is disabled on the public demo. Run CausalTwin locally to use it.")
+
+    locked = [Depends(admin)]
+
     # ---- health / status
     @app.get("/health")
     def health(s: TwinService = Depends(get_service)) -> dict[str, Any]:
@@ -255,7 +261,7 @@ def create_app(
         return jsonable({"frames": s.recent_frames(n)})  # type: ignore[no-any-return]
 
     # ---- ingestion
-    @app.post("/ingest")
+    @app.post("/ingest", dependencies=locked)
     async def ingest(
         file: UploadFile = File(...),
         events: UploadFile | None = File(None),
@@ -426,7 +432,7 @@ def create_app(
             raise HTTPException(422, str(exc)) from exc
         return jsonable(out)  # type: ignore[no-any-return]
 
-    @app.post("/hypothesis/accept")
+    @app.post("/hypothesis/accept", dependencies=locked)
     async def hypothesis_accept(body: HypothesisAcceptIn, s: TwinService = Depends(ready)) -> dict[str, Any]:
         try:
             out = await asyncio.to_thread(s.accept_hypothesis, body.source, body.target, body.lag)
@@ -578,7 +584,7 @@ def create_app(
         )
         return jsonable(res.to_dict())  # type: ignore[no-any-return]
 
-    @app.post("/constraints")
+    @app.post("/constraints", dependencies=locked)
     async def constraints(body: ConstraintsIn, s: TwinService = Depends(ready)) -> dict[str, Any]:
         for c in [*body.forbidden, *body.required]:
             if c.source not in SPEC_BY_NAME or c.target not in SPEC_BY_NAME:
@@ -592,7 +598,7 @@ def create_app(
     def safety_limits(s: TwinService = Depends(ready)) -> dict[str, Any]:
         return {"limits": s.limits.to_dict(), "defaults": DEFAULT_LIMITS.to_dict()}
 
-    @app.post("/safety/limits")
+    @app.post("/safety/limits", dependencies=locked)
     async def set_safety_limits(body: dict[str, float], s: TwinService = Depends(ready)) -> dict[str, Any]:
         """Change operating limits (partial update) and re-run the analysis with them."""
         try:
@@ -611,7 +617,7 @@ def create_app(
     def model_versions(s: TwinService = Depends(ready)) -> dict[str, Any]:
         return jsonable(s.model_state())  # type: ignore[no-any-return]
 
-    @app.post("/model/refit")
+    @app.post("/model/refit", dependencies=locked)
     async def model_refit(force: bool = False, s: TwinService = Depends(ready)) -> dict[str, Any]:
         """Refit the structural model; only happens when drift is suspected and the refit validates."""
         return jsonable(await asyncio.to_thread(s.refit_model, force))  # type: ignore[no-any-return]

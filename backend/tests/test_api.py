@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import warnings
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
 
+from causaltwin.api.config import load_config
 from causaltwin.api.main import create_app
 from causaltwin.api.service import TwinService
 
@@ -227,3 +229,14 @@ def test_diagnosis_uses_current_readings_not_the_alarm_snapshot(client: TestClie
 def test_oversized_upload_is_refused(client: TestClient) -> None:
     big = b"a" * 20_000_001
     assert client.post("/ingest", files={"file": ("big.csv", big)}).status_code == 413
+
+
+def test_public_demo_locks_the_actions_that_change_the_engine() -> None:
+    app = create_app(replace(load_config(), lock_admin=True), train=False)
+    client = TestClient(app)
+    for path in ("/constraints", "/safety/limits", "/model/refit", "/hypothesis/accept", "/ingest"):
+        res = client.post(path, json={})
+        assert res.status_code == 403, path
+        assert "public demo" in res.json()["detail"]
+    # ordinary controls are not locked: here they only wait for the model
+    assert client.post("/simulate/fault", json={"kind": "coolant_degradation"}).status_code == 503

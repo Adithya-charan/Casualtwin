@@ -42,6 +42,8 @@ class Config:
     cache_dir: str = ""
     #: Stop stepping the live machine while no client is watching (saves CPU on metered hosts).
     pause_without_viewers: bool = False
+    #: Refuse the actions that change the engine for every visitor (public, unauthenticated hosting).
+    lock_admin: bool = False
 
     def path(self, relative: str) -> Path:
         """Resolve a config path against the repository root."""
