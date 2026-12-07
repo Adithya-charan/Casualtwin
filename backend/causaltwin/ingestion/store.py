@@ -8,6 +8,8 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+from causaltwin.ingestion.loaders import read_parquet
+
 _VALID = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -62,11 +64,14 @@ class TimeSeriesStore:
 
     def to_parquet(self, name: str, path: str | Path) -> None:
         """Export a table to a Parquet file."""
-        self.read(name).to_parquet(path, index=False)
+        self._con.register("_outgoing", self.read(name))
+        target = str(path).replace("'", "''")  # COPY does not accept a bound parameter for the file name
+        self._con.execute(f"COPY _outgoing TO '{target}' (FORMAT parquet)")
+        self._con.unregister("_outgoing")
 
     def from_parquet(self, name: str, path: str | Path) -> int:
         """Load a Parquet file into table ``name``."""
-        return self.write(name, pd.read_parquet(path))
+        return self.write(name, read_parquet(path))
 
     def close(self) -> None:
         """Close the connection."""

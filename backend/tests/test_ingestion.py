@@ -65,3 +65,6 @@ def test_store_roundtrip(tmp_path: Path) -> None:
     store.to_parquet("m", path)
     assert store.from_parquet("m2", path) == 30
     store.close()
+    uploaded = read_table(path.read_bytes(), "m.parquet")  # the /ingest path: raw bytes
+    assert list(uploaded.columns) == ["a", "b"]
+    assert uploaded["b"].iloc[-1] == 58

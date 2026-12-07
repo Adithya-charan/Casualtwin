@@ -3,13 +3,29 @@
 from __future__ import annotations
 
 import io
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
+import duckdb
 import numpy as np
 import pandas as pd
 
 TIME_CANDIDATES = ("timestamp", "time", "datetime", "date", "t")
+
+
+def read_parquet(source: str | Path | bytes) -> pd.DataFrame:
+    """Read Parquet with DuckDB's built-in reader (no PyArrow needed)."""
+    if isinstance(source, bytes):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "upload.parquet"
+            file.write_bytes(source)
+            return read_parquet(file)
+    con = duckdb.connect()
+    try:
+        return con.execute("SELECT * FROM read_parquet(?)", [str(source)]).df()
+    finally:
+        con.close()
 
 
 def read_table(source: str | Path | bytes, filename: str = "") -> pd.DataFrame:
@@ -17,7 +33,7 @@ def read_table(source: str | Path | bytes, filename: str = "") -> pd.DataFrame:
     name = (str(source) if not isinstance(source, bytes) else filename).lower()
     buffer: str | Path | io.BytesIO = io.BytesIO(source) if isinstance(source, bytes) else source
     if name.endswith((".parquet", ".pq")):
-        return pd.read_parquet(buffer)
+        return read_parquet(source)
     if name.endswith((".csv", ".txt", "")):
         return pd.read_csv(buffer)
     raise ValueError(f"unsupported file type: {name!r} (use .csv or .parquet)")
