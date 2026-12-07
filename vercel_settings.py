@@ -40,4 +40,5 @@ def production_config(data_dir: str) -> Any:
         pause_without_viewers=True,
         lock_admin=True,
         autostart_machines=True,
+        hold_during_analysis=True,
     )

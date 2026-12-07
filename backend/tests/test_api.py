@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import warnings
 from dataclasses import replace
 
@@ -247,3 +248,23 @@ def test_machine_is_created_on_demand_when_instances_do_not_share_state(client: 
     res = TestClient(app).get("/status?machine=M-02")
     assert res.status_code == 200
     assert res.json()["machine"] == "M-02"
+
+
+def test_hosted_demo_holds_the_machine_while_analysing(client: TestClient) -> None:
+    host = replace(client.svc.cfg, hold_during_analysis=True)  # type: ignore[attr-defined]
+    twin = TwinService(host, share_from=client.svc, machine_id="M-01")  # type: ignore[attr-defined]
+    twin.twin, twin.baseline, twin.background = client.svc.twin, client.svc.baseline, client.svc.background  # type: ignore[attr-defined]
+    twin.train_graph = client.svc.train_graph  # type: ignore[attr-defined]
+    twin._start_machine()
+
+    async def run(analysing: bool) -> int:
+        twin._analysing = analysing
+        before = int(twin.rows[-1]["t"])
+        twin.start(speed=40)
+        await asyncio.sleep(1.0)
+        twin.stop()
+        await asyncio.sleep(0.5)
+        return int(twin.rows[-1]["t"]) - before
+
+    assert asyncio.run(run(True)) == 0
+    assert asyncio.run(run(False)) > 0

@@ -1255,7 +1255,8 @@ class TwinService:
             n = int(carry)
             carry -= n
             watched = bool(self.subscribers) or not self.cfg.pause_without_viewers
-            if n > 0 and self.sim is not None and watched:
+            held = self.cfg.hold_during_analysis and self._analysing
+            if n > 0 and self.sim is not None and watched and not held:
                 events = await asyncio.to_thread(self.advance, n)
                 for ev in events:
                     self.publish(ev)

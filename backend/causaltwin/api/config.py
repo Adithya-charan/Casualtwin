@@ -46,6 +46,9 @@ class Config:
     lock_admin: bool = False
     #: Create a known machine when a request asks for it (hosts that run several instances).
     autostart_machines: bool = False
+    #: Hold the simulated machine while an incident is analysed (hosts where analysis takes tens of seconds,
+    #: during which the machine would otherwise degrade far past the state the recommendation is for).
+    hold_during_analysis: bool = False
 
     def path(self, relative: str) -> Path:
         """Resolve a config path against the repository root."""
