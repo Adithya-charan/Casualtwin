@@ -196,7 +196,8 @@ class TwinService:
              self.cfg.graph_bootstraps, self.cfg.scm_bootstraps],
         )
         digest = hashlib.sha1(key.encode()).hexdigest()[:10]
-        return self.cfg.path(self.cfg.data_dir) / "cache" / f"twin-{digest}.pkl"
+        folder = self.cfg.path(self.cfg.cache_dir) if self.cfg.cache_dir else self.cfg.path(self.cfg.data_dir) / "cache"
+        return folder / f"twin-{digest}.pkl"
 
     def train(self, use_cache: bool = True) -> None:
         """Train the twin and the SHAP baseline on one simulated failure history."""
@@ -211,7 +212,8 @@ class TwinService:
                 self._start_machine()
                 return
             except Exception:  # corrupt or stale cache: retrain
-                cache.unlink(missing_ok=True)
+                with contextlib.suppress(OSError):  # the cache may be on a read-only filesystem
+                    cache.unlink(missing_ok=True)
         cfg = self.cfg
         ds = generate_dataset(
             cfg.train_episodes, cfg.train_steps, seed=10_000 + cfg.history_seed,
@@ -224,9 +226,10 @@ class TwinService:
             n_graph_boot=cfg.graph_bootstraps, n_scm_boot=cfg.scm_bootstraps, seed=cfg.history_seed,
         )
         self.train_graph = self.twin.graph
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        with cache.open("wb") as fh:
-            pickle.dump((self.twin, self.baseline, self.background), fh)
+        with contextlib.suppress(OSError):  # read-only host: keep the model in memory only
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            with cache.open("wb") as fh:
+                pickle.dump((self.twin, self.baseline, self.background), fh)
         self._start_machine()
 
     def _start_machine(self, seed: int | None = None) -> None:
@@ -1242,7 +1245,8 @@ class TwinService:
             carry += self.speed * tick
             n = int(carry)
             carry -= n
-            if n > 0 and self.sim is not None:
+            watched = bool(self.subscribers) or not self.cfg.pause_without_viewers
+            if n > 0 and self.sim is not None and watched:
                 events = await asyncio.to_thread(self.advance, n)
                 for ev in events:
                     self.publish(ev)

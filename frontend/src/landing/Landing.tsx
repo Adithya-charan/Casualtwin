@@ -577,7 +577,7 @@ export default function Landing() {
           <Wrap>
             <div className="md:col-span-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em]">CausalTwin</p>
-              <p className="mt-3 text-sm text-muted">Built on a simulated factory line. Numbers on this page are read from the running backend at {API_URL}.</p>
+              <p className="mt-3 text-sm text-muted">Built on a simulated factory line. Numbers on this page are read from the running backend at {new URL(API_URL, window.location.href).href}.</p>
               <p className="mt-4 flex items-center gap-2 font-mono text-2xs uppercase text-muted">
                 <span className={`h-1.5 w-1.5 rounded-full ${ready ? "bg-success" : "bg-danger"}`} aria-hidden />
                 {ready ? `Simulator online · last update ${age.toFixed(1)}s ago` : "Simulator offline"}

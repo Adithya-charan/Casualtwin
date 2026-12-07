@@ -4,7 +4,9 @@ import { withMachine } from "./machine";
 import type { StreamEvent } from "./types";
 import { useGraphStore, useInterventionStore, useSimStore } from "../state/stores";
 
-const wsUrl = (): string => API_URL.replace(/^http/, "ws") + withMachine("/ws/stream");
+// API_URL may be absolute (local backend) or a same-origin path such as "/api".
+const wsUrl = (): string =>
+  new URL(API_URL + withMachine("/ws/stream"), window.location.href).href.replace(/^http/, "ws");
 
 function handle(ev: StreamEvent): void {
   const sim = useSimStore.getState();

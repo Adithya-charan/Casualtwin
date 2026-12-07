@@ -40,8 +40,13 @@ import type {
   WhatIfResult,
 } from "./types";
 
+// Production builds call the backend on the same origin under /api (see vercel.json);
+// the dev server talks to a local uvicorn. VITE_API_URL overrides both.
 export const API_URL: string =
-  (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
+  (import.meta.env.VITE_API_URL as string | undefined) ?? (import.meta.env.PROD ? "/api" : "http://localhost:8000");
+
+/** Health checks fail fast; analysis requests (graph re-discovery) may take minutes on a small server. */
+const timeoutFor = (path: string): number => (/^\/(status|health|ready)/.test(path) ? 20_000 : 300_000);
 
 export class ApiError extends Error {
   constructor(
@@ -56,6 +61,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${API_URL}${withMachine(path)}`, {
+      signal: AbortSignal.timeout(timeoutFor(path)),
       ...init,
       headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     });

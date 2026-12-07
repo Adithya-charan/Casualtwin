@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { api } from "./api";
+import { api, ApiError } from "./api";
+import { activeMachine, PRIMARY_MACHINE } from "./machine";
 import { startStream } from "./ws";
 import { useGraphStore, useInterventionStore, useSimStore, useTwinStore } from "../state/stores";
 import { componentOfVariable } from "../twin/componentMap";
@@ -28,6 +29,10 @@ export function useBackendBootstrap(opts: { analysis?: boolean } = {}): { error:
           setError(null);
         }
       } catch (e) {
+        // a restarted backend forgets extra machines: start the one this tab is looking at again
+        if (e instanceof ApiError && e.status === 409 && activeMachine() !== PRIMARY_MACHINE) {
+          await api.startMachine(activeMachine()).catch(() => undefined);
+        }
         if (!stop) setError((e as Error).message);
       }
     };

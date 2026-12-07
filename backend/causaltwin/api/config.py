@@ -38,6 +38,10 @@ class Config:
     )
     metrics_dir: str = "docs/results"
     data_dir: str = "data"
+    #: Where trained models are cached; "" means ``<data_dir>/cache``. Serverless hosts ship it read-only.
+    cache_dir: str = ""
+    #: Stop stepping the live machine while no client is watching (saves CPU on metered hosts).
+    pause_without_viewers: bool = False
 
     def path(self, relative: str) -> Path:
         """Resolve a config path against the repository root."""

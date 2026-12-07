@@ -10,6 +10,8 @@ __pycache__/
 # Project data and model weights (large, reproducible)
 data/
 models/
+vercel_bundle/
+.vercel
 
 # Frontend
 node_modules/

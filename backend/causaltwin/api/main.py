@@ -241,6 +241,11 @@ def create_app(
     def health(s: TwinService = Depends(get_service)) -> dict[str, Any]:
         return {"ok": True, "status": s.status, "ready": s.ready}
 
+    @app.get("/ready")
+    def readiness(s: TwinService = Depends(ready)) -> dict[str, Any]:
+        """``200`` once the model is trained and the simulator exists, ``503`` until then."""
+        return {"ready": True, "status": s.status, "machine": s.machine_id}
+
     @app.get("/status")
     def status(s: TwinService = Depends(get_service)) -> dict[str, Any]:
         return jsonable(s.status_view())  # type: ignore[no-any-return]
