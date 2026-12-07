@@ -326,7 +326,7 @@ export default function Landing() {
               <p className="mt-5 max-w-[560px] font-mono text-2xs uppercase leading-5 text-muted" data-testid="hero-line">
                 Simulated production line · Input conveyor → Robotic arm → CNC machine → Inspection → Output conveyor / Reject bin
               </p>
-              <p className="mt-2 font-mono text-2xs uppercase text-muted">Runs fully offline · no API keys · all telemetry simulated</p>
+              <p className="mt-2 font-mono text-2xs uppercase text-muted">{import.meta.env.PROD ? "No API keys" : "Runs fully offline · no API keys"} · all telemetry simulated</p>
             </div>
           </div>
           <Instruments data={data} />
@@ -527,7 +527,7 @@ export default function Landing() {
             <div className="md:col-span-4">
               <Tag>09 · Architecture</Tag>
               <Headline>Seven modules, one local process.</Headline>
-              <p className="mt-5 text-md text-muted">Hover a module for what it is built with. Everything runs offline with open-source code and no API keys.</p>
+              <p className="mt-5 text-md text-muted">Hover a module for what it is built with. Everything is built from open-source code and needs no API keys.</p>
             </div>
           </Wrap>
         </section>

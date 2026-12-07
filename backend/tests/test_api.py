@@ -240,3 +240,10 @@ def test_public_demo_locks_the_actions_that_change_the_engine() -> None:
         assert "public demo" in res.json()["detail"]
     # ordinary controls are not locked: here they only wait for the model
     assert client.post("/simulate/fault", json={"kind": "coolant_degradation"}).status_code == 503
+
+
+def test_machine_is_created_on_demand_when_instances_do_not_share_state(client: TestClient) -> None:
+    app = create_app(replace(client.svc.cfg, autostart_machines=True), service=client.svc, train=False)  # type: ignore[attr-defined]
+    res = TestClient(app).get("/status?machine=M-02")
+    assert res.status_code == 200
+    assert res.json()["machine"] == "M-02"

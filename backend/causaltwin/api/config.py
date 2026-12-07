@@ -44,6 +44,8 @@ class Config:
     pause_without_viewers: bool = False
     #: Refuse the actions that change the engine for every visitor (public, unauthenticated hosting).
     lock_admin: bool = False
+    #: Create a known machine when a request asks for it (hosts that run several instances).
+    autostart_machines: bool = False
 
     def path(self, relative: str) -> Path:
         """Resolve a config path against the repository root."""

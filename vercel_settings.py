@@ -39,4 +39,5 @@ def production_config(data_dir: str) -> Any:
         llm_adapter_path="",
         pause_without_viewers=True,
         lock_admin=True,
+        autostart_machines=True,
     )

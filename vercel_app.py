@@ -9,12 +9,14 @@ from __future__ import annotations
 import logging
 import shutil
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
 import vercel_settings  # must stay before any causaltwin import
 
 from causaltwin.api.main import create_app
+from causaltwin.api.service import TwinService
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
 log = logging.getLogger("causaltwin.vercel")
@@ -44,5 +46,12 @@ class StripApiPrefix:
         await self.app(scope, receive, send)
 
 
-app = create_app(vercel_settings.production_config(str(DATA_DIR)))
+config = vercel_settings.production_config(str(DATA_DIR))
+service = TwinService(config)
+# Load before serving: otherwise a freshly started instance answers 503 while others work.
+_started = time.perf_counter()
+service.train()
+log.warning("instance ready: model loaded in %.1f s", time.perf_counter() - _started)  # warning: visible in logs
+
+app = create_app(config, service=service)
 app.add_middleware(StripApiPrefix)

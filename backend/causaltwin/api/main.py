@@ -10,6 +10,7 @@ import asyncio
 import contextlib
 import json
 import re
+import threading
 from collections.abc import AsyncIterator
 from dataclasses import asdict
 from pathlib import Path
@@ -188,11 +189,12 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.service = svc
         task: asyncio.Task[None] | None = None
-        if train and not svc.ready:
+        if train:
 
             async def boot() -> None:
-                await asyncio.to_thread(svc.train)
-                svc.publish({"type": "model_ready", **svc.status_view()})
+                if not svc.ready:  # a serverless host loads the model before the app starts
+                    await asyncio.to_thread(svc.train)
+                    svc.publish({"type": "model_ready", **svc.status_view()})
                 svc.start()
 
             task = asyncio.create_task(boot())
@@ -215,11 +217,19 @@ def create_app(
     machines: dict[str, TwinService] = {LIVE_MACHINE: svc}
     app.state.machines = machines
 
+    spawning = threading.Lock()
+
     def machine_of(name: str | None) -> TwinService:
         """Runtime for ``?machine=``; the primary machine when omitted. Never silently falls back."""
         if name is None or name == LIVE_MACHINE:
             return svc
         if name in machines:
+            return machines[name]
+        if name in LIVE_MACHINES and cfg.autostart_machines and svc.ready:
+            # several server instances may run: create the machine on the one that got the request
+            with spawning:
+                if name not in machines:
+                    machines[name] = svc.spawn_machine(name, LIVE_SEEDS[name])
             return machines[name]
         if name in LIVE_MACHINES:
             raise HTTPException(409, f"machine {name} is not started; POST /machines/{name}/start first")
@@ -728,6 +738,8 @@ def create_app(
     async def stream(ws: WebSocket) -> None:
         await ws.accept()
         name = ws.query_params.get("machine")
+        if cfg.autostart_machines and name in LIVE_MACHINES and name not in machines and svc.ready:
+            await asyncio.to_thread(machine_of, name)
         target = machines.get(name or LIVE_MACHINE)
         if target is None:
             await ws.close(code=4404, reason=f"machine {name} is not started")
