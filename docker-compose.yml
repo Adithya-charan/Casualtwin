@@ -1,0 +1,22 @@
+# One-command run:  docker compose up --build   ->  dashboard http://localhost:5173, API http://localhost:8000
+# No API keys or .env needed. (Not built or tested on the authoring machine: Docker was unavailable there.)
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"   # loopback only: the API has no authentication
+    volumes:
+      - ./models:/app/models:ro     # optional: causalexplain-0.6b-q4_k_m.gguf
+      - ./data:/app/data
+      - ./docs/results:/app/docs/results
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend

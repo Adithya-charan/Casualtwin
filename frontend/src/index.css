@@ -1,0 +1,78 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "reactflow/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-sm text-text antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e242c transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #4c8dff;
+  outline-offset: 2px;
+}
+
+canvas {
+  outline: none;
+  display: block;
+}
+
+/* React Flow, dark theme */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls-button {
+  background: #111418;
+  border-bottom: 1px solid #1e242c;
+  fill: #e8ecf1;
+}
+.react-flow__controls-button:hover {
+  background: #171b21;
+}
+.react-flow__minimap {
+  background: #111418 !important;
+}
+
+@keyframes edge-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.edge-active {
+  animation: edge-flow 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .edge-active {
+    animation: none;
+  }
+}

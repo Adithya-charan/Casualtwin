@@ -1,0 +1,33 @@
+# CausalTwin configuration. No secrets, no API keys: everything runs locally.
+simulator:
+  seed: 21                # seed of the live demo machine
+  steps_per_second: 6     # simulated minutes per wall-clock second in the live stream
+  alert_probability: 0.5  # smoothed failure probability that raises an incident
+twin:
+  history_seed: 6         # seed of the failure history both the twin and the SHAP baseline learn from
+  train_episodes: 30
+  train_steps: 1000
+  graph_bootstraps: 10    # resamples for edge-stability (confidence)
+  scm_bootstraps: 6       # refits for effect confidence intervals
+  threshold: 0.3          # recommend interventions bringing P(failure) below this
+  top_k: 3
+llm:
+  # Download the GGUF into models/ (see llm/README.md); without it the validated template
+  # explainer is used. The number validator always runs.
+  model_path: models/causalexplain-0.6b-q4_k_m.gguf
+  temperature: 0.2
+  # Local transformers model used for the on-demand diagnosis paragraph ("" disables it).
+  hf_model_path: models/qwen3-0.6b
+  # Partial fine-tune (checkpoint 40 of 248 planned steps). "" uses the base model alone.
+  adapter_path: models/causalexplain-lora/runs/checkpoint-40
+impact:
+  downtime_hours: 6.0
+  downtime_cost_per_hour_inr: 250000
+  repair_cost_inr: 150000
+  inr_per_intervention_cost_unit: 1000
+api:
+  cors_origins:
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+  metrics_dir: docs/results
+  data_dir: data

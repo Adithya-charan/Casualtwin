@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Project data and model weights (large, reproducible)
+data/
+models/
+
+# Frontend
+node_modules/
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Added for the public release
+.env
+.env.*
+!.env.example
+*.log
+!docs/results/*.log
+.venv_linux/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/.pytest_cache/
+frontend/test-results/
+frontend/playwright-report/
+.claude/settings.local.json
+.claude/
+# unrelated artifact found in the project root (an Android app, "StockWise"); left untouched, awaiting the owner's decision
+app-debug.apk
+# local assistant instructions, kept on disk but not published
+CLAUDE.md
