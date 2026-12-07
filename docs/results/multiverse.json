@@ -1,0 +1,125 @@
+{
+ "summary": {
+  "incidents": 6,
+  "lead_steps": 12,
+  "note": "MAE of the failure_prob path, model counterfactual vs simulator mean; different noise.",
+  "safe fix": {
+   "n": 6,
+   "mean_mae": 0.04160201406218548
+  },
+  "shap-style": {
+   "n": 6,
+   "mean_mae": 0.12139806927134723
+  }
+ },
+ "incidents": [
+  {
+   "kind": "coolant_degradation",
+   "seed": 40,
+   "T": 195,
+   "branch_step": 183,
+   "safe fix": {
+    "plan": "coolant_pressure -1%",
+    "mae": 0.08202066473164193,
+    "model_peak": 0.30886153581293274,
+    "true_peak": 0.3136987586750259
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.19362017014243774,
+    "model_peak": 0.7770600238841959,
+    "true_peak": 0.6097569127175069
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 41,
+   "T": 182,
+   "branch_step": 170,
+   "safe fix": {
+    "plan": "coolant_pressure -1%",
+    "mae": 0.012811123651352075,
+    "model_peak": 0.08528785712820595,
+    "true_peak": 0.0591607347844775
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.06702005765714482,
+    "model_peak": 0.6455970914244867,
+    "true_peak": 0.4483415366142595
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 42,
+   "T": 185,
+   "branch_step": 173,
+   "safe fix": {
+    "plan": "coolant_pressure -1%",
+    "mae": 0.019948777934702993,
+    "model_peak": 0.12136086906951807,
+    "true_peak": 0.01215153462257904
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.10283335352396712,
+    "model_peak": 0.7147181201663467,
+    "true_peak": 0.28563279874612174
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 43,
+   "T": 228,
+   "branch_step": 216,
+   "safe fix": {
+    "plan": "coolant_pressure +6%",
+    "mae": 0.06879395412091265,
+    "model_peak": 0.3623741165684597,
+    "true_peak": 0.3478527936294133
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.10930155174286767,
+    "model_peak": 0.7537482744614926,
+    "true_peak": 0.46965943361604673
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 44,
+   "T": 183,
+   "branch_step": 171,
+   "safe fix": {
+    "plan": "coolant_pressure -1%",
+    "mae": 0.03350465822226075,
+    "model_peak": 0.13485550385630918,
+    "true_peak": 0.06481799681312315
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.09433424634936034,
+    "model_peak": 0.7728689047582462,
+    "true_peak": 0.6656286483542467
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 45,
+   "T": 198,
+   "branch_step": 186,
+   "safe fix": {
+    "plan": "coolant_pressure +6%",
+    "mae": 0.03253290571224247,
+    "model_peak": 0.39351379022195937,
+    "true_peak": 0.3984404377994615
+   },
+   "shap-style": {
+    "plan": "temperature -20%",
+    "mae": 0.16127903621230574,
+    "model_peak": 0.8181908719232691,
+    "true_peak": 0.77037998032212
+   }
+  }
+ ]
+}

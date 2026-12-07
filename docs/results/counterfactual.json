@@ -1,0 +1,332 @@
+{
+ "summary": {
+  "data": "synthetic (simulator ground truth)",
+  "seeds": 8,
+  "horizon_steps": 20,
+  "factual_consistency_max_error_sd": 1.2419215862198802e-13,
+  "non_descendant_max_change_sd": 0.0,
+  "median_ms_per_counterfactual": 5.898499977774918,
+  "overall": {
+   "risk_mae_model": 0.036591888606377285,
+   "risk_mae_no_effect": 0.13315160333352405,
+   "all_vars_nmae_model": 0.15725009920256583,
+   "all_vars_nmae_no_effect": 0.2805234029260829
+  },
+  "by_intervention": {
+   "coolant_pressure": {
+    "risk_mae_model": 0.03066496756436666,
+    "risk_mae_no_effect": 0.37275269680603784,
+    "all_vars_nmae_model": 0.19799824684440515,
+    "all_vars_nmae_no_effect": 0.6132800002533463
+   },
+   "load": {
+    "risk_mae_model": 0.04451413523685774,
+    "risk_mae_no_effect": 0.14951881116642002,
+    "all_vars_nmae_model": 0.159613816675268,
+    "all_vars_nmae_no_effect": 0.2879558708428236
+   },
+   "lubricant_level": {
+    "risk_mae_model": 0.010334905361638254,
+    "risk_mae_no_effect": 0.010334905361638405,
+    "all_vars_nmae_model": 0.1283432046221662,
+    "all_vars_nmae_no_effect": 0.07610386525804834
+   },
+   "temperature": {
+    "risk_mae_model": 0.06085354626264648,
+    "risk_mae_no_effect": 0.0,
+    "all_vars_nmae_model": 0.1430451286684239,
+    "all_vars_nmae_no_effect": 0.1447538753501134
+   }
+  }
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.032190298229087574,
+   "risk_mae_no_effect": 0.4871378649502492,
+   "all_vars_nmae_model": 0.18371280330394238,
+   "all_vars_nmae_no_effect": 0.6283897724501307
+  },
+  {
+   "seed": 0,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.09812418551881769,
+   "risk_mae_no_effect": 0.1991410740898603,
+   "all_vars_nmae_model": 0.1779465975547148,
+   "all_vars_nmae_no_effect": 0.3724680762552321
+  },
+  {
+   "seed": 0,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.009383834130654495,
+   "risk_mae_no_effect": 0.009383834130653756,
+   "all_vars_nmae_model": 0.12256276232340575,
+   "all_vars_nmae_no_effect": 0.07146855510952077
+  },
+  {
+   "seed": 0,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.05911081422893374,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.14076083106017187,
+   "all_vars_nmae_no_effect": 0.1356722181788096
+  },
+  {
+   "seed": 1,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.014159357953668083,
+   "risk_mae_no_effect": 0.38835660583211784,
+   "all_vars_nmae_model": 0.1733165770290002,
+   "all_vars_nmae_no_effect": 0.6463977956506728
+  },
+  {
+   "seed": 1,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.008304809027157056,
+   "risk_mae_no_effect": 0.25716081542498176,
+   "all_vars_nmae_model": 0.16499484561420028,
+   "all_vars_nmae_no_effect": 0.4147244878619554
+  },
+  {
+   "seed": 1,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.01630520934747265,
+   "risk_mae_no_effect": 0.016305209347473745,
+   "all_vars_nmae_model": 0.13115058863272286,
+   "all_vars_nmae_no_effect": 0.07891122591144388
+  },
+  {
+   "seed": 1,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.09440619807048276,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.15954616211013753,
+   "all_vars_nmae_no_effect": 0.12038081900728409
+  },
+  {
+   "seed": 2,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.033115552784536414,
+   "risk_mae_no_effect": 0.46721046044299197,
+   "all_vars_nmae_model": 0.20624833200425943,
+   "all_vars_nmae_no_effect": 0.6857762596434703
+  },
+  {
+   "seed": 2,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.05766933817008939,
+   "risk_mae_no_effect": 0.18353134145237598,
+   "all_vars_nmae_model": 0.1534648683577619,
+   "all_vars_nmae_no_effect": 0.2854412855276492
+  },
+  {
+   "seed": 2,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.012555356654836893,
+   "risk_mae_no_effect": 0.012555356654837233,
+   "all_vars_nmae_model": 0.11982599282918563,
+   "all_vars_nmae_no_effect": 0.07009689627781965
+  },
+  {
+   "seed": 2,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.05223564121233694,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.13425064666762962,
+   "all_vars_nmae_no_effect": 0.14335233405915473
+  },
+  {
+   "seed": 3,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.026226583265489406,
+   "risk_mae_no_effect": 0.2829518205084253,
+   "all_vars_nmae_model": 0.16364068480654237,
+   "all_vars_nmae_no_effect": 0.36483581195960374
+  },
+  {
+   "seed": 3,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.02985067537060567,
+   "risk_mae_no_effect": 0.22474142566928207,
+   "all_vars_nmae_model": 0.16792793845153456,
+   "all_vars_nmae_no_effect": 0.37620698770562155
+  },
+  {
+   "seed": 3,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.015019238953034189,
+   "risk_mae_no_effect": 0.01501923895303622,
+   "all_vars_nmae_model": 0.13834589275529813,
+   "all_vars_nmae_no_effect": 0.07647865875560561
+  },
+  {
+   "seed": 3,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.11223282984063387,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.17182771411793052,
+   "all_vars_nmae_no_effect": 0.1275621681236859
+  },
+  {
+   "seed": 4,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.005275742401242795,
+   "risk_mae_no_effect": 0.05920894019604236,
+   "all_vars_nmae_model": 0.19361801063328066,
+   "all_vars_nmae_no_effect": 0.5615317813589568
+  },
+  {
+   "seed": 4,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.004617848659121883,
+   "risk_mae_no_effect": 0.03084165544451664,
+   "all_vars_nmae_model": 0.13974279769925732,
+   "all_vars_nmae_no_effect": 0.1482012619353602
+  },
+  {
+   "seed": 4,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.0042458676557855695,
+   "risk_mae_no_effect": 0.004245867655785535,
+   "all_vars_nmae_model": 0.13077491746343756,
+   "all_vars_nmae_no_effect": 0.07262253798750155
+  },
+  {
+   "seed": 4,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.025181906625199424,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.13815518308311497,
+   "all_vars_nmae_no_effect": 0.10281664456299462
+  },
+  {
+   "seed": 5,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.02565215745886675,
+   "risk_mae_no_effect": 0.2850786494564656,
+   "all_vars_nmae_model": 0.20649039307875452,
+   "all_vars_nmae_no_effect": 0.5760075868024869
+  },
+  {
+   "seed": 5,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.03181715916676976,
+   "risk_mae_no_effect": 0.09691607937270984,
+   "all_vars_nmae_model": 0.13371492772823693,
+   "all_vars_nmae_no_effect": 0.16136685152741453
+  },
+  {
+   "seed": 5,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.014966807058097895,
+   "risk_mae_no_effect": 0.014966807058097314,
+   "all_vars_nmae_model": 0.11970183503762383,
+   "all_vars_nmae_no_effect": 0.07688397188413594
+  },
+  {
+   "seed": 5,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.05925620918205341,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.1283808118042811,
+   "all_vars_nmae_no_effect": 0.12892364917105206
+  },
+  {
+   "seed": 6,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.03170183884810369,
+   "risk_mae_no_effect": 0.6379052238716966,
+   "all_vars_nmae_model": 0.26931783882996,
+   "all_vars_nmae_no_effect": 0.9879422999946743
+  },
+  {
+   "seed": 6,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.03672267621746289,
+   "risk_mae_no_effect": 0.04490344311898152,
+   "all_vars_nmae_model": 0.15640467479588538,
+   "all_vars_nmae_no_effect": 0.23702427943942891
+  },
+  {
+   "seed": 6,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.0009468443559328965,
+   "risk_mae_no_effect": 0.0009468443559326912,
+   "all_vars_nmae_model": 0.1409258947320985,
+   "all_vars_nmae_no_effect": 0.07835250417179258
+  },
+  {
+   "seed": 6,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.009311767017826683,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.13137825104662484,
+   "all_vars_nmae_no_effect": 0.2362378447772563
+  },
+  {
+   "seed": 7,
+   "var": "coolant_pressure",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.07699820957393858,
+   "risk_mae_no_effect": 0.374172009190314,
+   "all_vars_nmae_model": 0.18764133506950167,
+   "all_vars_nmae_no_effect": 0.4553586941667754
+  },
+  {
+   "seed": 7,
+   "var": "load",
+   "delta_pct": -10.0,
+   "risk_mae_model": 0.08900638976483757,
+   "risk_mae_no_effect": 0.15891465475865205,
+   "all_vars_nmae_model": 0.1827138832005528,
+   "all_vars_nmae_no_effect": 0.30821373648992684
+  },
+  {
+   "seed": 7,
+   "var": "lubricant_level",
+   "delta_pct": 10.0,
+   "risk_mae_model": 0.009256084737291448,
+   "risk_mae_no_effect": 0.009256084737290744,
+   "all_vars_nmae_model": 0.12345775320355747,
+   "all_vars_nmae_no_effect": 0.08401657196656669
+  },
+  {
+   "seed": 7,
+   "var": "temperature",
+   "delta_pct": -15.0,
+   "risk_mae_model": 0.07509300392370508,
+   "risk_mae_no_effect": 0.0,
+   "all_vars_nmae_model": 0.1400614294575006,
+   "all_vars_nmae_no_effect": 0.16308532492066974
+  }
+ ]
+}

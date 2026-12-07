@@ -1,0 +1,162 @@
+{
+ "summary": {
+  "incidents": 15,
+  "with_model_ponr": 8,
+  "evaluated": 8,
+  "accuracy_both_checks": 0.5,
+  "fix_works_rate": 0.75,
+  "mean_abs_error_seconds": 37.5,
+  "mean_model_seconds": 8.745999999999999,
+  "threshold": 0.3,
+  "eps_steps": 2,
+  "rollouts": 32,
+  "note": "Counterfactual (model) vs Verified (simulator); the simulator averages over fresh noise."
+ },
+ "incidents": [
+  {
+   "kind": "coolant_degradation",
+   "severity": 0.8,
+   "seed": 40,
+   "failure_step": 195,
+   "model_status": "preventable_until",
+   "model_seconds": 7.21,
+   "model_ponr": 190,
+   "truth_ponr": 190,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": true,
+   "error_seconds": 0
+  },
+  {
+   "kind": "coolant_degradation",
+   "severity": 0.9,
+   "seed": 41,
+   "failure_step": 182,
+   "model_status": "preventable_until",
+   "model_seconds": 6.84,
+   "model_ponr": 177,
+   "truth_ponr": 177,
+   "fix_works_at_ponr": false,
+   "too_late_after_eps": true,
+   "error_seconds": 0
+  },
+  {
+   "kind": "coolant_degradation",
+   "severity": 1.0,
+   "seed": 42,
+   "failure_step": 185,
+   "model_status": "preventable_until",
+   "model_seconds": 7.51,
+   "model_ponr": 180,
+   "truth_ponr": 180,
+   "fix_works_at_ponr": false,
+   "too_late_after_eps": true,
+   "error_seconds": 0
+  },
+  {
+   "kind": "coolant_degradation",
+   "severity": 0.8,
+   "seed": 43,
+   "failure_step": 228,
+   "model_status": "preventable_until",
+   "model_seconds": 7.83,
+   "model_ponr": 223,
+   "truth_ponr": 223,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": true,
+   "error_seconds": 0
+  },
+  {
+   "kind": "coolant_degradation",
+   "severity": 0.9,
+   "seed": 44,
+   "failure_step": 183,
+   "model_status": "preventable_until",
+   "model_seconds": 19.27,
+   "model_ponr": 178,
+   "truth_ponr": 178,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": true,
+   "error_seconds": 0
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "severity": 0.8,
+   "seed": 40,
+   "failure_step": 694,
+   "model_status": "preventable_until",
+   "model_seconds": 19.33,
+   "model_ponr": 688,
+   "truth_ponr": 689,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": true,
+   "error_seconds": 60
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "severity": 0.9,
+   "seed": 41,
+   "failure_step": 426,
+   "model_status": "too_late",
+   "model_seconds": 1.03
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "severity": 1.0,
+   "seed": 42,
+   "failure_step": 266,
+   "model_status": "too_late",
+   "model_seconds": 0.66
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 43,
+   "status": "no_failure"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "severity": 0.9,
+   "seed": 44,
+   "failure_step": 272,
+   "model_status": "preventable_until",
+   "model_seconds": 9.81,
+   "model_ponr": 266,
+   "truth_ponr": 268,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": false,
+   "error_seconds": 120
+  },
+  {
+   "kind": "load_spike",
+   "seed": 40,
+   "status": "no_failure"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 41,
+   "status": "no_failure"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 42,
+   "status": "no_failure"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 43,
+   "status": "no_failure"
+  },
+  {
+   "kind": "load_spike",
+   "severity": 0.9,
+   "seed": 44,
+   "failure_step": 221,
+   "model_status": "preventable_until",
+   "model_seconds": 7.97,
+   "model_ponr": 215,
+   "truth_ponr": 217,
+   "fix_works_at_ponr": true,
+   "too_late_after_eps": false,
+   "error_seconds": 120
+  }
+ ]
+}

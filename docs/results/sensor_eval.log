@@ -1,0 +1,20 @@
+{
+ "healthy_runs_flagged": "0/3",
+ "physical_runs_flagged_as_sensor_fault": "4/12",
+ "sensor_fault_recall": 0.625,
+ "sensor_fault_precision": 0.821917808219178,
+ "recall_by_kind": {
+  "stuck": 0.4583333333333333,
+  "drift": 0.7916666666666666,
+  "offset": 0.625,
+  "spike": 0.625
+ },
+ "wrong_sensor_flags_in_fault_runs": 9,
+ "recommendation_prevented": {
+  "clean": 0.75,
+  "faulty": 0.3333333333333333,
+  "corrected": 0.5833333333333334,
+  "n": 12
+ },
+ "note": "Injected faults in a simulator. Precision counts healthy, physical-fault and wrong-sensor flags as false positives."
+}

@@ -1,0 +1,23 @@
+coolant_degradation 0 coolant_pressure +4% | coolant_pressure +5%
+coolant_degradation 1 coolant_pressure +6% | coolant_pressure +7%
+coolant_degradation 2 coolant_pressure +9% | coolant_pressure +11%
+coolant_degradation 3 coolant_pressure +11% | coolant_pressure +16%
+coolant_degradation 4 coolant_pressure +14% | coolant_pressure +16% & temperature -4%
+coolant_degradation 5 coolant_pressure +4% | coolant_pressure +4%
+coolant_degradation 6 coolant_pressure +20% & load -18% | None
+coolant_degradation 7 coolant_pressure +5% | coolant_pressure +8%
+load_spike 6 coolant_pressure +20% | None
+bearing_wear_acceleration 1 coolant_pressure +20% | None
+bearing_wear_acceleration 6 None | None
+{
+ "incidents": 11,
+ "with_both_plans": 7,
+ "prevented_standard": 0.8571428571428571,
+ "prevented_robust": 1.0,
+ "mean_cost_standard": 7.571428571428571,
+ "mean_cost_robust": 11.857142857142858,
+ "plans_differ": 6,
+ "standard_mean_robustness": 0.8571428571428571,
+ "no_robust_plan": 4,
+ "variants": 10
+}

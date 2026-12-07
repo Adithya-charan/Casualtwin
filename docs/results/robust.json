@@ -1,0 +1,206 @@
+{
+ "summary": {
+  "incidents": 11,
+  "with_both_plans": 7,
+  "prevented_standard": 0.8571428571428571,
+  "prevented_robust": 1.0,
+  "mean_cost_standard": 7.571428571428571,
+  "mean_cost_robust": 11.857142857142858,
+  "plans_differ": 6,
+  "standard_mean_robustness": 0.8571428571428571,
+  "no_robust_plan": 4,
+  "variants": 10
+ },
+ "rows": [
+  {
+   "kind": "coolant_degradation",
+   "seed": 700,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +4%",
+    "cost": 4.0,
+    "robustness": 0.9,
+    "true_risk": 0.13158835676750183,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +5%",
+    "cost": 5.0,
+    "robustness": 1.0,
+    "true_risk": 0.10031916402669445,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 701,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +6%",
+    "cost": 6.0,
+    "robustness": 0.9,
+    "true_risk": 0.2302459788360056,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +7%",
+    "cost": 7.0,
+    "robustness": 1.0,
+    "true_risk": 0.1933681959102169,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 702,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +9%",
+    "cost": 9.0,
+    "robustness": 0.7,
+    "true_risk": 0.3331144883984264,
+    "prevented": false
+   },
+   "robust": {
+    "plan": "coolant_pressure +11%",
+    "cost": 11.0,
+    "robustness": 1.0,
+    "true_risk": 0.2650340861914615,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 703,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +11%",
+    "cost": 11.0,
+    "robustness": 0.8,
+    "true_risk": 0.14667753719186982,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +16%",
+    "cost": 16.0,
+    "robustness": 1.0,
+    "true_risk": 0.11223841034294776,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 704,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +14%",
+    "cost": 14.0,
+    "robustness": 0.8,
+    "true_risk": 0.1683014478565228,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +16% & temperature -4%",
+    "cost": 32.0,
+    "robustness": 1.0,
+    "true_risk": 0.15474188875331968,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 705,
+   "same_plan": true,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +4%",
+    "cost": 4.0,
+    "robustness": 1.0,
+    "true_risk": 0.10370016566341564,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +4%",
+    "cost": 4.0,
+    "robustness": 1.0,
+    "true_risk": 0.10370016566341564,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 706,
+   "same_plan": false,
+   "no_robust_everywhere": true,
+   "standard": {
+    "plan": "coolant_pressure +20% & load -18%",
+    "cost": 74.0,
+    "robustness": 0.7,
+    "true_risk": 0.2945064540517681,
+    "prevented": true
+   },
+   "robust": null
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 707,
+   "same_plan": false,
+   "no_robust_everywhere": false,
+   "standard": {
+    "plan": "coolant_pressure +5%",
+    "cost": 5.0,
+    "robustness": 0.9,
+    "true_risk": 0.16293341915776247,
+    "prevented": true
+   },
+   "robust": {
+    "plan": "coolant_pressure +8%",
+    "cost": 8.0,
+    "robustness": 1.0,
+    "true_risk": 0.08703687708371032,
+    "prevented": true
+   }
+  },
+  {
+   "kind": "load_spike",
+   "seed": 706,
+   "same_plan": false,
+   "no_robust_everywhere": true,
+   "standard": {
+    "plan": "coolant_pressure +20%",
+    "cost": 20.0,
+    "robustness": 0.0,
+    "true_risk": 0.05113026257060553,
+    "prevented": true
+   },
+   "robust": null
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 701,
+   "same_plan": false,
+   "no_robust_everywhere": true,
+   "standard": {
+    "plan": "coolant_pressure +20%",
+    "cost": 20.0,
+    "robustness": 0.0,
+    "true_risk": 0.15239717487831975,
+    "prevented": true
+   },
+   "robust": null
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 706,
+   "same_plan": false,
+   "no_robust_everywhere": true,
+   "standard": null,
+   "robust": null
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "summary": {
+  "healthy_runs_flagged": "0/3",
+  "physical_runs_flagged_as_sensor_fault": "4/12",
+  "sensor_fault_recall": 0.625,
+  "sensor_fault_precision": 0.821917808219178,
+  "recall_by_kind": {
+   "stuck": 0.4583333333333333,
+   "drift": 0.7916666666666666,
+   "offset": 0.625,
+   "spike": 0.625
+  },
+  "wrong_sensor_flags_in_fault_runs": 9,
+  "recommendation_prevented": {
+   "clean": 0.75,
+   "faulty": 0.3333333333333333,
+   "corrected": 0.5833333333333334,
+   "n": 12
+  },
+  "note": "Injected faults in a simulator. Precision counts healthy, physical-fault and wrong-sensor flags as false positives."
+ },
+ "detection": {
+  "healthy": [
+   0,
+   3
+  ],
+  "physical": [
+   4,
+   12
+  ],
+  "sensor": {
+   "stuck": [
+    11,
+    2,
+    24
+   ],
+   "drift": [
+    19,
+    0,
+    24
+   ],
+   "offset": [
+    15,
+    5,
+    24
+   ],
+   "spike": [
+    15,
+    2,
+    24
+   ]
+  }
+ },
+ "recommendation": {
+  "n": 12,
+  "clean": 0.75,
+  "faulty": 0.3333333333333333,
+  "corrected": 0.5833333333333334,
+  "rows": [
+   {
+    "seed": 0,
+    "sensor": "coolant_pressure",
+    "kind": "offset",
+    "clean": "coolant_pressure +3%",
+    "faulty": null,
+    "corrected": "coolant_pressure +2%"
+   },
+   {
+    "seed": 0,
+    "sensor": "motor_current",
+    "kind": "drift",
+    "clean": "coolant_pressure +3%",
+    "faulty": "coolant_pressure +20%",
+    "corrected": "coolant_pressure +3%"
+   },
+   {
+    "seed": 0,
+    "sensor": "coolant_pressure",
+    "kind": "drift",
+    "clean": "coolant_pressure +3%",
+    "faulty": null,
+    "corrected": "coolant_pressure +2%"
+   },
+   {
+    "seed": 1,
+    "sensor": "coolant_pressure",
+    "kind": "offset",
+    "clean": "coolant_pressure +5%",
+    "faulty": null,
+    "corrected": "coolant_pressure +1%"
+   },
+   {
+    "seed": 1,
+    "sensor": "motor_current",
+    "kind": "drift",
+    "clean": "coolant_pressure +5%",
+    "faulty": "coolant_pressure +20%",
+    "corrected": "coolant_pressure +5%"
+   },
+   {
+    "seed": 1,
+    "sensor": "coolant_pressure",
+    "kind": "drift",
+    "clean": "coolant_pressure +5%",
+    "faulty": null,
+    "corrected": "coolant_pressure +2%"
+   },
+   {
+    "seed": 2,
+    "sensor": "coolant_pressure",
+    "kind": "offset",
+    "clean": "coolant_pressure +1%",
+    "faulty": null,
+    "corrected": "coolant_pressure +1%"
+   },
+   {
+    "seed": 2,
+    "sensor": "motor_current",
+    "kind": "drift",
+    "clean": "coolant_pressure +1%",
+    "faulty": "coolant_pressure +4%",
+    "corrected": "coolant_pressure +1%"
+   },
+   {
+    "seed": 2,
+    "sensor": "coolant_pressure",
+    "kind": "drift",
+    "clean": "coolant_pressure +1%",
+    "faulty": null,
+    "corrected": "coolant_pressure +1%"
+   },
+   {
+    "seed": 3,
+    "sensor": "coolant_pressure",
+    "kind": "offset",
+    "clean": "coolant_pressure +3%",
+    "faulty": null,
+    "corrected": "coolant_pressure +1%"
+   },
+   {
+    "seed": 3,
+    "sensor": "motor_current",
+    "kind": "drift",
+    "clean": "coolant_pressure +3%",
+    "faulty": "coolant_pressure +20%",
+    "corrected": "coolant_pressure +3%"
+   },
+   {
+    "seed": 3,
+    "sensor": "coolant_pressure",
+    "kind": "drift",
+    "clean": "coolant_pressure +3%",
+    "faulty": null,
+    "corrected": "coolant_pressure +1%"
+   }
+  ]
+ }
+}
