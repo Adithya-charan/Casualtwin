@@ -1,0 +1,651 @@
+model,case,accepted,reason,seconds,fault_correct,components_correct,intervention_correct,direction_correct,copies_training_answer,text
+base,0,False,markdown or a currency that the facts do not contain,20.21,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is directly linked to **Motor Current** (to_label: ""Motor Current"") with a 100% stability.  
+  - **Motor Current** is linked to **Failure Probability** (to_label: ""Failure Probability"") with 100% stability.  
+
+- **Failure Probability Now**: 44%.  
+
+- **Root Causes**:  
+  - **Machine Load** (65% share) and **Coolant Pressure** (35% share) are the primary root causes.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 4%** (unit: bar) to reduce failure probability by 26%.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (4.3%) and **Machine Temperature** (3.4%) are side effects.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Target Probability**: 20%."
+base,1,False,markdown or a currency that the facts do not contain,10.96,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **97% confidence**.  
+
+- **Failure Probability Now**: 60%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 6%** (6.0 bar).  
+  - **Cost**: 6.0.  
+
+- **Root Causes**:  
+  - **Machine Load** (57%), **Coolant Pressure** (43%).  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (6.6%), **Machine Temperature** (−5.1%), **Motor Current** (−4.7%).  
+
+- **Target Probability**: 20%."
+base,2,False,markdown or a currency that the facts do not contain,17.15,True,True,False,,False,"- **Causal Path**:  
+  - **Temperature** → **Motor Current** (stability 50%, below 60%)  
+  - **Motor Current** → **Failure Probability** (stability 100%, above 60%)  
+
+- **Failure Probability Now**: 30%  
+
+- **Low Confidence Reason**: Weakest causal link between temperature and motor current has stability below 60%.  
+
+- **Recommendation**:  
+  - Change **Machine Temperature** by -1.0°C (unit: °C)  
+  - **Cost**: 4.0  
+  - **Interval**: 28% (high) and 15% (low)  
+  - **Target Probability**: 21%  
+  - **Risk Reduction**: 9%  
+
+- **Root Causes**:  
+  - **Machine Load** (64%)  
+  - **Coolant Pressure** (36%)  
+
+- **Side Effects**:  
+  - **Machine Temperature**: -6.4°C  
+  - **Motor Current**: -1.3A  
+  - **Power Draw**: -1.1W  
+
+- **Target Probability**: 25%"
+base,3,False,markdown or a currency that the facts do not contain,24.25,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **Score**: 43%  
+  - **Stability**: 60%  
+
+- **Failure Probability Now**: 36%  
+
+- **Low Confidence Reasons**:  
+  - Best change values for coolant flow, shaft speed, lubricant level, and vibration are all 0% risk reduction.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 2%** (2.0 bar).  
+  - **Target Probability**: 20%  
+
+- **Root Causes**:  
+  - **Machine Load** (59% share) and **Coolant Pressure** (41% share).  
+
+- **Side Effects**:  
+  - **Coolant Pressure**: 2.9% change  
+  - **Machine Temperature**: -2.5% change  
+  - **Motor Current**: -2.2% change  
+
+- **Summary**:  
+  - **Coolant Pressure** is the most effective change to reduce failure probability."
+base,4,False,markdown or a currency that the facts do not contain,11.43,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **93% confidence**.  
+
+- **Failure Probability Now**: 71%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - Increase **Coolant Pressure** by 3% (unit: bar).  
+  - **Cost**: 3.0.  
+
+- **Root Causes**:  
+  - **Machine Load** (59%), **Coolant Pressure** (41%).  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (4.7%), **Machine Temperature** (3.6%), **Motor Current** (3.4%).  
+
+- **Target Probability**: 35%."
+base,5,False,markdown or a currency that the facts do not contain,13.82,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **92% confidence**.  
+
+- **Failure Probability Now**: 27%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 2%** (2.0 bar).  
+  - **Cost**: $2.0.  
+
+- **Root Causes**:  
+  - **Machine Load** (79% share), **Coolant Pressure** (21% share).  
+
+- **Side Effects**:  
+  - **Coolant Pressure**: 2.8% change.  
+  - **Machine Temperature**: -2.1% change.  
+  - **Power Draw**: -2.3% change.  
+
+- **Target Probability**: 30%."
+base,6,False,markdown or a currency that the facts do not contain,12.7,False,True,False,,False,"- **Machine Temperature**: The predicted failure probability is 27% with a current change of -15.3%.  
+- **Motor Current**: The predicted failure probability is 18% with a change of -14.0.  
+- **Coolant Flow, Shaft Speed, Lubricant Level, Vibration**: These variables have no risk reduction.  
+- **Machine Load**: A change of -14.0 is recommended to reduce the failure probability.  
+- **Coolant Pressure**: Shares 51% of the blame.  
+- **Machine Load**: Shares 49% of the blame.  
+- **Side Effects**: Machine Load decreases by 14.9%, Temperature decreases by 4.5%, and Motor Current decreases by 4.9%.  
+- **Target Probability**: 20% of the failure probability is achieved."
+base,7,False,markdown or a currency that the facts do not contain,18.4,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") → **Motor Current** (to_label: ""Motor Current"") with lag_steps=2.  
+  - **Motor Current** (from_label: ""Motor Current"") → **Failure Probability** (to_label: ""Failure Probability"") with stability_pct=33.  
+
+- **Failure Probability Now**: 53%.  
+
+- **Low Confidence Reasons**:  
+  - The link between **Motor Current** and **Failure Probability** is only 33% stable (below 60%).  
+
+- **Recommendation**:  
+  - **Coolant Pressure**: Change by 4.0 bar (unit: bar) to reduce risk.  
+  - **Cost**: 4.0.  
+  - **Interval**: 27% high, 15% low.  
+  - **Target Probability**: 22%.  
+  - **Risk Reduction**: 31%.  
+  - **Safe**: Yes.  
+
+- **Root Causes**:  
+  - **Machine Load** (58%), **Coolant Pressure** (42%).  
+
+- **Side Effects**:  
+  - **Coolant Pressure**: 4.2.  
+  - **Machine Temperature**: -3.3.  
+  - **Motor Current**: -3.1.  
+
+- **Target Probability**: 25%."
+base,8,False,markdown or a currency that the facts do not contain,16.21,True,True,False,,False,"- **Causal Path**:  
+  - **Load** (Machine Load) has a strong causal link to **Motor Current** (Motor Current) with a stability of 90%.  
+  - **Motor Current** then influences **Failure Probability** (Failure Probability) with a stability of 36%.  
+
+- **Failure Probability Now**: 12%.  
+
+- **Low Confidence Reasons**:  
+  - The model predicts 12% failure risk, but the monitor reports 33%.  
+  - The link between **Motor Current** and **Failure Probability** is only 36% stable (below 60%).  
+
+- **Recommendation**:  
+  - **Change Machine Load by -11%** (pu) to reduce failure probability by 8%.  
+  - **Cost**: $33.0.  
+  - **Interval**: High (5%) and Low (3%).  
+
+- **Root Cause Blame**:  
+  - **Machine Load** is the primary root cause.  
+
+- **Side Effects**:  
+  - **Machine Load** decreases by 10.8%.  
+  - **Machine Temperature** decreases by 3.9%.  
+  - **Motor Current** decreases by 3.3%.  
+
+- **Target Probability**: 25%."
+base,9,False,markdown or a currency that the facts do not contain,11.51,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **92% confidence**.  
+
+- **Failure Probability Now**: 46%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 4%** (4.0 bar).  
+  - **Cost**: $4.0.  
+
+- **Target Probability**: 30%.  
+
+- **Root Causes**:  
+  - **Machine Load** (61%), **Coolant Pressure** (39%).  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (3.3%), **Machine Temperature** (2.7%), **Motor Current** (2.5%).  
+
+- **Risk Reduction**:  
+  - **25%** of risk reduction."
+base,10,False,markdown or a currency that the facts do not contain,13.26,True,True,False,,False,"- **Machine Temperature**: 17% predicted failure probability, with a 30% target probability.
+- **Motor Current**: 17% predicted failure probability, with a 30% target probability.
+- **Machine Load**: 7% change in probability, with a 30% target probability.
+- **Coolant Flow**: 0% risk reduction, with a 22% reduction in probability.
+- **Shaft Speed**: 0% risk reduction, with a 22% reduction in probability.
+- **Lubricant Level**: 0% risk reduction, with a 22% reduction in probability.
+- **Vibration**: 0% risk reduction, with a 22% reduction in probability.
+- **Root causes**: Machine Load and Coolant Pressure have the highest share (57% and 43%).
+- **Side effects**: Machine Load and Motor Current have the highest change in probability."
+base,11,False,markdown or a currency that the facts do not contain,20.15,True,True,False,,False,"- **Causal Path**:  
+  - **Machine Load** (from_label: ""Machine Load"") has a **90% stability** and a **77% confidence**.  
+  - **Motor Current** (from_label: ""Motor Current"") has a **100% stability** and a **77% confidence**.  
+  - **Failure Probability** (to_label: ""Failure Probability"") is predicted to be **30%**.  
+
+- **Low Confidence Reasons**:  
+  - **Coolant Flow**, **Shaft Speed**, **Lubricant Level**, and **Vibration** have **0% risk reduction**.  
+
+- **Recommendation**:  
+  - **Change Machine Load by -13.0** (pu) to reduce failure probability by **23%**.  
+  - **Cost**: $39.0.  
+  - **Interval**: High (8%) and Low (6%).  
+
+- **Root Causes**:  
+  - **Machine Load** (64% share) and **Coolant Pressure** (36% share) are the main root causes.  
+
+- **Side Effects**:  
+  - **Machine Load** (change_pct: -14.2), **Machine Temperature** (change_pct: -4.9), and **Motor Current** (change_pct: -4.3) are affected.  
+
+- **Target Probability**:  
+  - **Failure Probability**"
+base,12,False,markdown or a currency that the facts do not contain,14.65,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is a key factor in the motor's performance.  
+  - **Motor Current** is influenced by coolant pressure.  
+  - **Failure Probability** is influenced by motor current.  
+
+- **Low Confidence Reasons**:  
+  - No reasons provided for low confidence in the causal path.  
+
+- **Recommendation**:  
+  - **Change coolant pressure by 6%** (unit: bar) to reduce failure probability.  
+  - **Cost**: $6.0.  
+  - **Interval**: 22% (high) and 11% (low).  
+
+- **Root Causes**:  
+  - **Machine Load** (61% share) and **Coolant Pressure** (39% share) are the main root causes.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (6.6%) and **Machine Temperature** (−5.1%) are side effects.  
+
+- **Target Probability**:  
+  - The predicted failure probability is 18%, which meets the target of 20%."
+base,13,False,markdown or a currency that the facts do not contain,14.1,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability** is only 28% stable (below 60%).  
+
+- **Failure Probability Now**: 49%.  
+- **Risk Reduction**: 35% (via **Coolant Pressure**).  
+- **Recommendation**:  
+  - **Change 6.0%** in **Coolant Pressure**.  
+  - **Cost**: 6.0.  
+  - **Interval**: High (17%), Low (10%).  
+  - **Target**: 14% failure probability.  
+  - **Safe**: Yes.  
+
+- **Root Causes**:  
+  - **Machine Load** (58%), **Coolant Pressure** (42%).  
+
+- **Side Effects**:  
+  - **Coolant Pressure**: 5.8%.  
+  - **Machine Temperature**: -4.2%.  
+  - **Motor Current**: -4.5%.  
+
+- **Target Probability**: 25%."
+base,14,False,markdown or a currency that the facts do not contain,17.09,True,True,False,,False,"- **Causal Path**:  
+  - **Temperature** → **Motor Current** (stability 50%, below 60%)  
+  - **Motor Current** → **Failure Probability** (stability 45%, below 60%)  
+
+- **Failure Probability Now**: 44%  
+
+- **Low Confidence Reasons**:  
+  - The link between **Temperature → Motor Current** has stability below 60%.  
+  - The link between **Motor Current → Failure Probability** has stability below 60%.  
+
+- **Recommendation**:  
+  - **Change Machine Temperature by -1.0°C** (unit: °C)  
+  - **Cost**: $4.0  
+  - **Interval**: 42% (high) and 24% (low)  
+  - **Target Probability**: 31%  
+  - **Risk Reduction**: 14%  
+  - **Safe**: Yes  
+
+- **Root Causes**:  
+  - **Machine Load** (60% share)  
+  - **Coolant Pressure** (40% share)  
+
+- **Side Effects**:  
+  - **Machine Temperature**: -7.6°C  
+  - **Motor Current**: -1.5 A  
+  - **Power Draw**: -1.3 kW  
+
+- **Target Probability**: 35%"
+base,15,False,markdown or a currency that the facts do not contain,15.31,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is a key factor in the motor's performance.  
+  - **Motor Current** is influenced by **Coolant Pressure** and **Motor Current**.  
+  - **Failure Probability** is influenced by **Motor Current**.  
+
+- **Low Confidence Reasons**:  
+  - No reasons provided for low confidence in the causal path.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 4%** to reduce failure probability.  
+  - **Cost**: $4.0.  
+  - **Interval**: 11% high, 7% low.  
+  - **Target Probability**: 20%.  
+  - **Risk Reduction**: 16%.  
+
+- **Root Causes**:  
+  - **Machine Load** (62% share) and **Coolant Pressure** (38% share) are the primary root causes.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (4% change) and **Machine Temperature** (3.4% change) are side effects.  
+
+- **Target Probability**: 20% (predicted)."
+base,16,False,markdown or a currency that the facts do not contain,15.29,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is directly linked to **Motor Current** (to_label: ""Motor Current"") with a lag of 2 steps.  
+  - **Motor Current** is used to predict **Failure Probability** (to_label: ""Failure Probability"").  
+
+- **Failure Probability**:  
+  - The model predicts a **36% failure probability** now.  
+
+- **Root Causes**:  
+  - **Machine Load** (68% share) and **Coolant Pressure** (32% share) are the primary root causes.  
+
+- **Recommendation**:  
+  - Increase **Coolant Pressure** by **3 bar** to reduce failure risk by **16%**.  
+
+- **Low Confidence Reasons**:  
+  - No low confidence reasons were identified.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (2.7%) and **Machine Temperature** (2.0%) are side effects.  
+
+- **Target Probability**:  
+  - The target probability is **30%**."
+base,17,False,markdown or a currency that the facts do not contain,13.93,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability** is only 20% stable (below 60%).  
+
+- **Target Probability**: 20%  
+- **Recommendation**: Increase **Coolant Pressure** by 2% (2.0 bar) to reduce failure probability by 24% (risk reduction of 24%).  
+
+- **Root Causes**:  
+  - **Machine Load** (73% share)  
+  - **Coolant Pressure** (27% share)  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (4.0 bar)  
+  - **Machine Temperature** (3.2% change)  
+  - **Power Draw** (2.9% change)  
+
+- **Low Confidence**:  
+  - The link between **Motor Current** and **Failure Probability** is unstable."
+base,18,False,markdown or a currency that the facts do not contain,16.86,True,True,True,True,False,"- **Causal Path**:  
+  - **Machine Load** (from_label: ""Machine Load"") → **Motor Current** (to_label: ""Motor Current"") with stability 90%.  
+  - **Motor Current** → **Failure Probability** (to_label: ""Failure Probability"") with stability 100%.  
+
+- **Failure Probability Now**: 43%.  
+
+- **Root Causes**:  
+  - **Machine Load** (64% share, variable: ""load"")  
+  - **Coolant Pressure** (36% share, variable: ""coolant_pressure"")  
+
+- **Recommendation**:  
+  - **Reduce Machine Load by 10%** (change_pct: -10.0, unit: ""pu"", variable: ""load"").  
+  - **Cost**: $30.0.  
+  - **Interval**: 20% high, 14% low.  
+
+- **Risk Reduction**:  
+  - **Coolant Flow**, **Shaft Speed**, **Lubricant Level**, and **Vibration** have no risk reduction (risk_reduction_pct: 0).  
+
+- **Target Probability**: 25%."
+base,19,False,markdown or a currency that the facts do not contain,9.66,False,False,True,True,False,"- **Machine Temperature** has a predicted failure probability of 6%.
+- **Machine Load** is the main driver of failure, with a 1% change in load predicted to reduce failure probability to 16%.
+- **Coolant Flow**, **Shaft Speed**, **Lubricant Level**, and **Vibration** are not effective in reducing failure probability.
+- The **low confidence** reasons are not provided.
+- The **recommended action** is to reduce **Machine Load** by 1%.
+- The **target probability** of failure is 35%, and the **predicted failure probability** is 16%."
+base,20,False,markdown or a currency that the facts do not contain,20.12,True,True,False,,False,"- **Causal Path**:  
+  - **Machine Temperature** → **Motor Current** (stability 50%, below 60%) → **Failure Probability** (stability 100%).  
+  - **Motor Current** → **Failure Probability** (stability 100%).  
+
+- **Failure Probability Now**: 41%.  
+
+- **Low Confidence Reasons**:  
+  - Weakest causal link: **Temperature → Motor Current** has stability 50% (below 60%).  
+
+- **Recommendation**:  
+  - **Change Machine Temperature by -1.0°C** (unit: °C).  
+  - **Cost**: 4.0.  
+  - **Interval**: 28% (high) and 14% (low).  
+  - **Target Probability**: 20%.  
+
+- **Root Causes**:  
+  - **Machine Load** (58%), **Coolant Pressure** (42%).  
+
+- **Side Effects**:  
+  - **Machine Temperature**: -14.0°C.  
+  - **Motor Current**: -2.7 A.  
+  - **Power Draw**: -2.3 kW.  
+
+- **Target Probability**: 30%."
+base,21,False,markdown or a currency that the facts do not contain,12.72,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is a key factor influencing **Motor Current**.  
+  - **Motor Current** is then used to predict **Failure Probability**.  
+
+- **Failure Probability Now**: 42%.  
+
+- **Low Confidence Reasons**:  
+  - No reasons provided for low confidence.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 5%** (unit: bar) to reduce failure risk.  
+  - **Cost**: $5.0.  
+  - **Interval**: High (10%) and Low (5%).  
+
+- **Root Causes**:  
+  - **Machine Load** (75% share) and **Coolant Pressure** (25% share).  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (7%) and **Machine Temperature** (5.6%), **Power Draw** (5.1%).  
+
+- **Target Probability**: 20%."
+base,22,False,markdown or a currency that the facts do not contain,12.0,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **95% confidence** with no refutations.  
+
+- **Failure Probability Now**: 48%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - **Change coolant pressure by 4%** (4.0 bar).  
+  - **Cost**: $4.0.  
+
+- **Root Causes**:  
+  - **Machine Load** (73% share), **Coolant Pressure** (27% share).  
+
+- **Side Effects**:  
+  - **Coolant Pressure**: 4.7% change.  
+  - **Machine Temperature**: -3.8% change.  
+  - **Power Draw**: -3.4% change.  
+
+- **Target Probability**: 20%."
+base,23,False,markdown or a currency that the facts do not contain,14.25,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **Score**: 39%  
+  - **Stability**: 60%  
+
+- **Failure Probability Now**: 29%  
+
+- **Low Confidence Reasons**:  
+  - Best change values for coolant flow, shaft speed, lubricant level, and vibration are all 0% risk reduction.  
+
+- **Recommendation**:  
+  - **Change coolant pressure by 1 bar** (1.0% increase).  
+  - **Target Probability**: 35%  
+
+- **Root Causes**:  
+  - **Machine Load** (62% share) and **Coolant Pressure** (38% share).  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (1.6% change), **Machine Temperature** (1.3% change), and **Motor Current** (1.2% change).  
+
+- **Target Probability**: 35%"
+base,24,False,markdown or a currency that the facts do not contain,14.83,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is a key factor in the motor's performance.  
+  - **Motor Current** is influenced by **Coolant Pressure** and its lag.  
+  - **Failure Probability** is influenced by **Motor Current** and its lag.  
+
+- **Low Confidence Reasons**:  
+  - No reasons provided for low confidence in the causal path.  
+
+- **Recommendation**:  
+  - **Increase Coolant Pressure by 10%** to reduce failure probability by 33%.  
+  - **Cost**: $10.00.  
+  - **Interval**: Single interval.  
+  - **Target Probability**: 20%.  
+  - **Risk Reduction**: 33%.  
+
+- **Root Causes**:  
+  - **Machine Load** (60% share) and **Coolant Pressure** (40% share) are the primary root causes.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (9.7%) and **Machine Temperature** (7.7%) are side effects.  
+
+- **Target Probability**: 20% (predicted)."
+base,25,False,markdown or a currency that the facts do not contain,9.9,True,False,True,True,False,"- **Machine Temperature** has a predicted failure probability of 5%.
+- **Machine Load** is the main driver of failure, with a 1% change in load reducing the probability to 15%.
+- **Coolant Flow**, **Shaft Speed**, **Lubricant Level**, and **Vibration** are not effective in reducing failure probability.
+- The **predicted failure probability now** is 17%.
+- The **low confidence** reasons are not provided.
+- The **recommended action** is to reduce **Machine Load** by 1% (pu) to lower the failure probability to 15%.
+- The **root causes** are **Machine Load** and **Coolant Pressure**.
+- The **side effects** include a 1.6% decrease in **Machine Load**."
+base,26,False,markdown or a currency that the facts do not contain,10.93,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** → **Motor Current** → **Failure Probability**.  
+  - **Motor Current** → **Failure Probability**.  
+
+- **Confidence**:  
+  - **92% confidence**.  
+
+- **Failure Probability Now**: 40%.  
+
+- **Low Confidence Reasons**: None.  
+
+- **Recommendation**:  
+  - Increase **Coolant Pressure** by 1 bar.  
+  - **Cost**: 1.0.  
+  - **Interval**: 33% high, 21% low.  
+
+- **Root Causes**:  
+  - **Machine Load** (53%), **Coolant Pressure** (47%).  
+
+- **Side Effects**:  
+  - Increase **Coolant Pressure** by 1.8%.  
+
+- **Target Probability**: 35%."
+base,27,False,markdown or a currency that the facts do not contain,18.76,True,True,False,,False,"- **Causal Path**:  
+  - **Machine Temperature** (from) → **Motor Current** (to) with stability 50% (below 60%).  
+  - **Motor Current** (from) → **Failure Probability** (to) with stability 100%.  
+
+- **Failure Probability Now**: 33%.  
+
+- **Low Confidence Reason**: The weakest causal link is between **Machine Temperature** and **Motor Current**, with stability below 60%.  
+
+- **Recommendation**:  
+  - **Change Machine Temperature by -1.0°C**.  
+  - **Cost**: $4.0.  
+  - **Interval**: 24% high, 14% low.  
+  - **Target Probability**: 25%.  
+
+- **Root Causes**:  
+  - **Machine Load** (63%), **Coolant Pressure** (37%).  
+
+- **Side Effects**:  
+  - **Machine Temperature** (change -11.7°C), **Motor Current** (change -2.4 A), **Power Draw** (change -2.1 W).  
+
+- **Risk Reduction**:  
+  - **Coolant Flow**, **Shaft Speed**, **Lubricant Level**, and **Vibration** have no risk reduction.  
+
+- **Summary**:  
+  - **Temperature** is the primary factor affecting **Motor Current** and **Failure Probability**."
+base,28,False,markdown or a currency that the facts do not contain,13.35,True,True,False,,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is directly linked to **Motor Current** (to_label: ""Motor Current"") with a 100% stability.  
+  - **Motor Current** is linked to **Failure Probability** (to_label: ""Failure Probability"") with 100% stability.  
+
+- **Failure Probability Now**: 20%.  
+
+- **Low Confidence Reasons**: No reasons provided.  
+
+- **Recommendation**:  
+  - **Change Coolant Pressure by 5%** (unit: bar) to reduce failure probability by 12%.  
+
+- **Root Causes**:  
+  - **Machine Load** (69% share) and **Coolant Pressure** (31% share) are the main root causes.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** (4.4%) and **Machine Temperature** (3.6%) are affected.  
+
+- **Target Probability**: 20%."
+base,29,False,markdown or a currency that the facts do not contain,15.44,True,True,True,True,False,"- **Causal Path**:  
+  - **Coolant Pressure** (from_label: ""Coolant Pressure"") is a key factor in the motor's performance.  
+  - **Motor Current** is influenced by coolant pressure.  
+  - **Failure Probability** is linked to motor current.  
+
+- **Low Confidence Reasons**:  
+  - No reasons provided for low confidence in the causal path.  
+
+- **Recommendation**:  
+  - Increase **Coolant Pressure** by **2 bar** to reduce failure probability by **28%**.  
+  - **Cost**: $2.0.  
+  - **Interval**: 42% high, 24% low.  
+
+- **Root Causes**:  
+  - **Machine Load** (56% share) and **Coolant Pressure** (44% share) are the primary root causes.  
+
+- **Side Effects**:  
+  - **Coolant Pressure** changes by 3.2%.  
+  - **Machine Temperature** decreases by 2.5%.  
+  - **Motor Current** decreases by 2.3%.  
+
+- **Target Probability**: 35%.  
+- **Risk Reduction**: 28%."
+partial_adapter_checkpoint40,0,True,,28.63,True,True,True,True,False,"Failure probability is currently 44%. Apply a 4% increase to Coolant Pressure. This is predicted to bring the failure probability to 18% (plausible range 12% to 22%), a reduction of 26 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 65%, Coolant Pressure 35%. Side effects: Coolant Pressure +4.3%, Machine Temperature -3.4%, Power Draw -3.1%. Confidence is 94%."
+partial_adapter_checkpoint40,1,True,,25.55,True,True,True,True,False,"Failure probability is currently 60%. Apply a 6% increase to Coolant Pressure. This is predicted to bring the failure probability to 17% (plausible range 12% to 20%), a reduction of 45 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 57%, Coolant Pressure 43%. Side effects: Coolant Pressure +6.6%, Machine Temperature -5.1%, Motor Current -4.7%. Confidence is 97%."
+partial_adapter_checkpoint40,2,True,,22.78,False,True,True,True,False,"Failure probability is currently 30%. Apply a 1% reduction to Machine Temperature. This is predicted to bring the failure probability to 21% (plausible range 15% to 28%), a reduction of 9 points. This is below the 25% target. The effect travels through this chain: Machine Temperature -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). The effect is partially countered by the use of a placebo and the common cause. The weakest link in the causal chain is the Machine Temperature -> Motor Current stability at 50%. Confidence is 70%."
+partial_adapter_checkpoint40,3,True,,22.59,True,True,True,True,False,"Failure probability is currently 36%. Apply a 2% increase to Coolant Pressure. This is predicted to bring the failure probability to 17% (plausible range 11% to 22%), a reduction of 20 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 59%, Coolant Pressure 41%. Side effects: Coolant Pressure +2.9%, Machine Temperature -2.5%, Motor Current -2.2%. Confidence is 43%."
+partial_adapter_checkpoint40,4,True,,27.26,True,True,True,True,False,"Failure probability is currently 71%. Apply a 3% increase to Coolant Pressure. This is predicted to bring the failure probability to 31% (plausible range 20% to 40%), a reduction of 40 points. This is below the 35% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 59%, Coolant Pressure 41%. Side effects: Coolant Pressure +4.7%, Machine Temperature -3.6%, Motor Current -3.4%. Confidence is 93%."
+partial_adapter_checkpoint40,5,True,,22.98,True,True,True,True,False,"Failure probability is currently 27%. Apply a 2% increase to Coolant Pressure. This is predicted to bring the failure probability to 14% (plausible range 8% to 16%), a reduction of 13 points. This is below the 30% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 79%, Coolant Pressure 21%. Side effects: Coolant Pressure +2.8%, Machine Temperature -2.3%, Power Draw -2.1%. Confidence is 92%."
+partial_adapter_checkpoint40,6,True,,28.43,True,True,True,True,False,"Failure probability is currently 65%. Apply a 14% reduction to Machine Load. This is predicted to bring the failure probability to 18% (plausible range 16% to 22%), a reduction of 48 points. This is above the 20% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Coolant Pressure 51%, Machine Load 49%. Side effects: Machine Load -14.9%, Machine Temperature -4.9%, Motor Current -4.5%. For comparison, the SHAP baseline suggests changing Machine Temperature by 15.3%, with a predicted 27% failure probability. Confidence is 94%."
+partial_adapter_checkpoint40,7,True,,24.49,True,True,True,True,False,"Failure probability is currently 53%. Apply a 4% increase to Coolant Pressure. This is predicted to bring the failure probability to 22% (plausible range 15% to 27%), a reduction of 31 points. This is below the 25% target. The effect travels through this chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 58%, Coolant Pressure 42%. Side effects: Coolant Pressure +4.2%, Machine Temperature -3.3%, Motor Current -3.1%. Confidence is 25%."
+partial_adapter_checkpoint40,8,True,,24.99,True,True,True,True,False,"Failure probability is currently 12%. Apply a 11% reduction to Machine Load. This is predicted to bring the failure probability to 4% (plausible range 3% to 5%), a reduction of 8 points. This is above the 25% target. The effect travels through this chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 100%. Side effects: Machine Load -10.8%, Machine Temperature -3.9%, Motor Current -3.3%. For comparison, the SHAP baseline suggests changing Machine Temperature by 13.1%, with a predicted 4% failure probability. Confidence is 53%."
+partial_adapter_checkpoint40,9,True,,23.75,True,True,True,True,False,"Failure probability is currently 46%. Apply a 4% increase to Coolant Pressure. This is predicted to bring the failure probability to 22% (plausible range 14% to 28%), a reduction of 25 points. This is below the 30% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 61%, Coolant Pressure 39%. Side effects: Coolant Pressure +3.3%, Machine Temperature -2.7%, Motor Current -2.5%. Confidence is 92%."
+partial_adapter_checkpoint40,10,True,,31.59,True,True,True,True,False,"Failure probability is currently 51%. Apply a 7% reduction to Machine Load. This is predicted to bring the failure probability to 30% (plausible range 24% to 38%), a reduction of 22 points. This is below the 30% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 57%, Coolant Pressure 43%. Side effects: Machine Load -6.6%, Machine Temperature -2.1%, Motor Current -1.9%. For comparison, the SHAP baseline suggests changing Machine Temperature by 14.9%, with a predicted 17% failure probability. Confidence is 89%."
+partial_adapter_checkpoint40,11,True,,26.38,True,True,True,True,False,"Failure probability is currently 30%. Apply a 13% reduction to Machine Load. This is predicted to bring the failure probability to 7% (plausible range 6% to 8%), a reduction of 23 points. This is above the 20% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 64%, Coolant Pressure 36%. Side effects: Machine Load -14.2%, Machine Temperature -4.9%, Motor Current -4.3%. For comparison, the SHAP baseline suggests changing Machine Temperature by 13.8%, with a predicted 90% failure probability. Confidence is 77%."
+partial_adapter_checkpoint40,12,True,,23.98,True,True,True,True,False,"Failure probability is currently 64%. Apply a 6% increase to Coolant Pressure. This is predicted to bring the failure probability to 18% (plausible range 11% to 22%), a reduction of 47 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 61%, Coolant Pressure 39%. Side effects: Coolant Pressure +6.6%, Machine Temperature -5.1%, Motor Current -4.7%. Confidence is 96%."
+partial_adapter_checkpoint40,13,False,output was cut off,60.25,True,True,True,True,False,"Failure probability is currently 49%. Apply a 6% increase to Coolant Pressure. This is predicted to bring the failure probability to 14% (plausible range 10% to 17%), a reduction of 35 points. This is below the 25% target. The effect travels through this chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 58%, Coolant Pressure 42%. Side effects: Coolant Pressure +5.8%, Machine Temperature -4.5%, Motor Current -4.2%. For comparison, the SHAP baseline suggests changing Machine Temperature by 16.3%, with a predicted 15% failure probability. Confidence is 36%. Low confidence: the link Motor Current -> Failure Probability is only 28% stable ("
+partial_adapter_checkpoint40,14,True,,35.83,True,True,True,True,False,"Failure probability is currently 44%. Apply a 1% reduction to Machine Temperature. This is predicted to bring the failure probability to 31% (plausible range 24% to 42%), a reduction of 14 points. This is below the 35% target. The effect travels through this chain: Machine Temperature -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). The effect is partially explained by Machine Load 60%, Coolant Pressure 40%. In contrast, a placebo treatment would barely pass the refutation test. Confidence is 38%. Low confidence: the link between Machine Current and Failure Probability is only 45% stable (below 60%)."
+partial_adapter_checkpoint40,15,True,,23.88,True,True,True,True,False,"Raise Coolant Pressure by 4%. This is predicted to bring the failure probability to 9% (plausible range 7% to 11%), a reduction of 16 points. The machine has a 25% current chance of failing. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 62%, Coolant Pressure 38%. Side effects: Coolant Pressure +4%, Machine Temperature -3.4%, Power Draw -3%. Confidence is 78%."
+partial_adapter_checkpoint40,16,True,,22.47,True,True,True,True,False,"Failure probability is currently 36%. Apply a 3% increase to Coolant Pressure. This is predicted to bring the failure probability to 20% (plausible range 13% to 25%), a reduction of 16 points. This is below the 30% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 68%, Coolant Pressure 32%. Side effects: Coolant Pressure +2.7%, Machine Temperature -2.1%, Motor Current -2%. Confidence is 92%."
+partial_adapter_checkpoint40,17,True,,28.99,True,True,True,True,False,"Failure probability is currently 41%. Apply a 2% increase to Coolant Pressure. This is predicted to bring the failure probability to 17% (plausible range 10% to 21%), a reduction of 24 points. This is below the 20% target. The effect travels through this chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 73%, Coolant Pressure 27%. Side effects: Coolant Pressure +4%, Machine Temperature -3.2%, Power Draw -2.9%. For comparison, the SHAP baseline suggests changing Machine Temperature by 13.9%, with a predicted 11% failure probability. Confidence is 36%. Low confidence: the link Motor Current -> Failure Probability is only 20% stable (below 60%)."
+partial_adapter_checkpoint40,18,True,,23.23,True,True,True,True,False,"Failure probability is currently 43%. Apply a 10% reduction to Machine Load. This is predicted to bring the failure probability to 17% (plausible range 14% to 20%), a reduction of 26 points. This is below the 25% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 64%, Coolant Pressure 36%. Side effects: Machine Load -10.7%, Machine Temperature -3.5%, Motor Current -3.2%. Confidence is 92%."
+partial_adapter_checkpoint40,19,True,,23.5,True,True,True,True,False,"Failure probability is currently 18%. Apply a 1% reduction to Machine Load. This is predicted to bring the failure probability to 16% (plausible range 12% to 20%), a reduction of 2 points. This is below the 35% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 69%, Coolant Pressure 31%. Side effects: Machine Load -1.3%. For comparison, the SHAP baseline suggests changing Machine Temperature by 13.2%, with a predicted 6% failure probability. Confidence is 59%."
+partial_adapter_checkpoint40,20,True,,25.05,True,True,True,True,False,"Failure probability is currently 41%. Apply a 1% reduction to Machine Temperature. This is predicted to bring the failure probability to 20% (plausible range 14% to 28%), a reduction of 22 points. This is below the 30% target. The effect travels through this chain: Machine Temperature -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 58%, Coolant Pressure 42%. Side effects: Machine Temperature -14%, Motor Current -2.7%, Power Draw -2.3%. For comparison, the SHAP baseline suggests changing Machine Temperature by 7.9%, with a predicted 12% failure probability. Confidence is 54%."
+partial_adapter_checkpoint40,21,True,,25.45,True,True,True,True,False,"Failure probability is currently 42%. Apply a 5% increase to Coolant Pressure. This is predicted to bring the failure probability to 9% (plausible range 5% to 10%), a reduction of 33 points. This is above the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 75%, Coolant Pressure 25%. Side effects: Coolant Pressure +7%, Machine Temperature -5.6%, Power Draw -5.1%. Confidence is 80%."
+partial_adapter_checkpoint40,22,True,,24.22,True,True,True,True,False,"Failure probability is currently 48%. Apply a 4% increase to Coolant Pressure. This is predicted to bring the failure probability to 17% (plausible range 9% to 19%), a reduction of 31 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 73%, Coolant Pressure 27%. Side effects: Coolant Pressure +4.7%, Machine Temperature -3.8%, Power Draw -3.4%. Confidence is 95%."
+partial_adapter_checkpoint40,23,True,,23.05,True,True,True,True,False,"Raise Coolant Pressure by 1%. This is predicted to bring the failure probability to 20% (plausible range 14% to 24%), a reduction of 9 points. The machine has a 29% predicted chance of failing. This is below the 35% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 62%, Coolant Pressure 38%. Side effects: Coolant Pressure +1.6%, Machine Temperature -1.3%, Motor Current -1.2%. Confidence is 39%."
+partial_adapter_checkpoint40,24,True,,22.84,True,True,True,True,False,"Failure probability is currently 38%. Apply a 10% increase to Coolant Pressure. This is predicted to bring the failure probability to 5% (plausible range 4% to 6%), a reduction of 33 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 60%, Coolant Pressure 40%. Side effects: Coolant Pressure +9.7%, Machine Temperature -7.7%, Power Draw -6.9%. Confidence is 99%."
+partial_adapter_checkpoint40,25,True,,22.92,True,True,True,True,False,"Failure probability is currently 17%. Apply a 1% reduction to Machine Load. This is predicted to bring the failure probability to 15% (plausible range 11% to 18%), a reduction of 3 points. This is above the 30% target. Causal chain: Machine Load -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 59%, Coolant Pressure 41%. Side effects: Machine Load -1.6%. For comparison, the SHAP baseline suggests changing Machine Temperature by 13.8%, with a predicted 5% failure probability. Confidence is 88%."
+partial_adapter_checkpoint40,26,True,,22.91,True,True,True,True,False,"Raise Coolant Pressure by 1%. This is predicted to bring the failure probability to 27% (plausible range 21% to 33%), a reduction of 13 points. The machine has a 40% current chance of failing. This is below the 35% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration produces negligible improvement (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 53%, Coolant Pressure 47%. Side effects: Coolant Pressure +1.8%, Machine Temperature -1.4%, Motor Current -1.3%. Overall confidence in this recommendation: 92%."
+partial_adapter_checkpoint40,27,True,,25.42,True,True,True,True,False,"Failure probability is currently 33%. Apply a 1% reduction to Machine Temperature. This is predicted to bring the failure probability to 18% (plausible range 14% to 24%), a reduction of 15 points. This is below the 25% target. The effect travels through this chain: Machine Temperature -> Motor Current -> Failure Probability. (lags in steps: 1, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 63%, Coolant Pressure 37%. Side effects: Machine Temperature -11.7%, Motor Current -2.4%, Power Draw -2.1%. Confidence is 39%. Low confidence: we weakest causal link Machine Temperature -> Motor Current has stability 50% (below 60%)."
+partial_adapter_checkpoint40,28,True,,22.75,True,True,True,True,False,"Failure probability is currently 20%. Apply a 5% increase to Coolant Pressure. This is predicted to bring the failure probability to 8% (range 6% to 8%), a reduction of 12 points. This is below the 20% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 69%, Coolant Pressure 31%. Side effects: Coolant Pressure +4.4%, Machine Temperature -3.6%, Power Draw -3.2%. Confidence is 97%."
+partial_adapter_checkpoint40,29,True,,22.22,True,True,True,True,False,"Failure probability is currently 60%. Apply a 2% increase to Coolant Pressure. This is predicted to bring the failure probability to 33% (plausible range 24% to 42%), a reduction of 28 points. This is below the 35% target. Causal chain: Coolant Pressure -> Motor Current -> Failure Probability. (lags in steps: 2, 2) Changing Coolant Flow, Shaft Speed, Lubricant Level, Vibration barely helps (Coolant Flow: even a 20% change barely moves the risk; Shaft Speed: even a 20% change barely moves the risk; Lubricant Level: even a 20% change barely moves the risk; Vibration: even a 20% change barely moves the risk). Responsibility for the current risk: Machine Load 56%, Coolant Pressure 44%. Side effects: Coolant Pressure +3.2%, Machine Temperature -2.5%, Motor Current -2.3%. Confidence is 92%."

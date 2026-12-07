@@ -1,0 +1,421 @@
+{
+ "summary": {
+  "healthy_fleets_with_a_false_flag": "0/20",
+  "false_flags_total": 0,
+  "changes_tested": 38,
+  "changes_on_covered_edges": 18,
+  "covered_machine_detected": 0.5555555555555556,
+  "covered_edge_identified": 0.5555555555555556,
+  "all_machine_detected": 0.2631578947368421,
+  "all_sensor_average_check_detected": 0.0,
+  "transfer": [
+   {
+    "samples": 300,
+    "f1_scratch": 0.32,
+    "f1_transfer": 0.5973484848484848
+   },
+   {
+    "samples": 600,
+    "f1_scratch": 0.40854700854700854,
+    "f1_transfer": 0.6060606060606061
+   },
+   {
+    "samples": 1200,
+    "f1_scratch": 0.4444444444444445,
+    "f1_transfer": 0.6060606060606061
+   },
+   {
+    "samples": 2400,
+    "f1_scratch": 0.43809523809523804,
+    "f1_transfer": 0.6060606060606061
+   },
+   {
+    "samples": 4800,
+    "f1_scratch": 0.5147942157953281,
+    "f1_transfer": 0.6198319327731092
+   }
+  ]
+ },
+ "rows": [
+  {
+   "source": "ambient_temp",
+   "target": "coolant_pressure",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "ambient_temp",
+   "target": "coolant_pressure",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "ambient_temp",
+   "target": "motor_current",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "ambient_temp",
+   "target": "motor_current",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "ambient_temp",
+   "target": "temperature",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "ambient_temp",
+   "target": "temperature",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "coolant_flow",
+   "gain": 0.3,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "coolant_flow",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "motor_current",
+   "gain": 0.3,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "motor_current",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_flow",
+   "target": "temperature",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "coolant_flow",
+   "target": "temperature",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "rpm",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "rpm",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "motor_current",
+   "gain": 0.3,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "motor_current",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "bearing_wear",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "load",
+   "target": "bearing_wear",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "motor_current",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "motor_current",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "vibration",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "vibration",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "acoustic_noise",
+   "gain": 0.3,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "acoustic_noise",
+   "gain": 2.0,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "power_draw",
+   "gain": 0.3,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "rpm",
+   "target": "power_draw",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "lubricant_level",
+   "target": "bearing_wear",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "lubricant_level",
+   "target": "bearing_wear",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "bearing_wear",
+   "gain": 0.3,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "bearing_wear",
+   "gain": 2.0,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "temperature",
+   "gain": 0.3,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "temperature",
+   "gain": 2.0,
+   "covered": true,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "power_draw",
+   "gain": 0.3,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "motor_current",
+   "target": "power_draw",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "bearing_wear",
+   "target": "vibration",
+   "gain": 0.3,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "bearing_wear",
+   "target": "vibration",
+   "gain": 2.0,
+   "covered": false,
+   "machine": false,
+   "edge": false,
+   "top_is_machine": false,
+   "sensor_check": false
+  },
+  {
+   "source": "vibration",
+   "target": "acoustic_noise",
+   "gain": 0.3,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  },
+  {
+   "source": "vibration",
+   "target": "acoustic_noise",
+   "gain": 2.0,
+   "covered": true,
+   "machine": true,
+   "edge": true,
+   "top_is_machine": true,
+   "sensor_check": false
+  }
+ ]
+}

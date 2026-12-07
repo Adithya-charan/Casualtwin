@@ -1,0 +1,888 @@
+{
+ "summary": {
+  "hypotheses": 144,
+  "true": 47,
+  "supported": {
+   "n": 9,
+   "truly_causal": 9
+  },
+  "contradicted": {
+   "n": 102,
+   "truly_causal": 23
+  },
+  "insufficient_evidence": {
+   "n": 33,
+   "truly_causal": 15
+  },
+  "precision_supported": 1.0,
+  "precision_contradicted": 0.7745098039215687,
+  "recall_of_true_links": 0.19148936170212766,
+  "base_rate_true": 0.3263888888888889
+ },
+ "rows": [
+  {
+   "source": "ambient_temp",
+   "target": "coolant_pressure",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "coolant_flow",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "motor_current",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "power_draw",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "ambient_temp",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "coolant_flow",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "motor_current",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "power_draw",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "coolant_pressure",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "bearing_wear",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "vibration",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "acoustic_noise",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "coolant_flow",
+   "target": "failure_prob",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "rpm",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "load",
+   "target": "motor_current",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "load",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "load",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "load",
+   "target": "power_draw",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "load",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "rpm",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "motor_current",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "rpm",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "rpm",
+   "target": "power_draw",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "rpm",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "temperature",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "lubricant_level",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "temperature",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "bearing_wear",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "motor_current",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "bearing_wear",
+   "truth": true,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "motor_current",
+   "target": "temperature",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "motor_current",
+   "target": "vibration",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "motor_current",
+   "target": "power_draw",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "motor_current",
+   "target": "failure_prob",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "temperature",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "bearing_wear",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "temperature",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "temperature",
+   "target": "vibration",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "acoustic_noise",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "temperature",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "temperature",
+   "target": "failure_prob",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "vibration",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "bearing_wear",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "vibration",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "vibration",
+   "target": "temperature",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "vibration",
+   "target": "acoustic_noise",
+   "truth": true,
+   "verdict": "supported"
+  },
+  {
+   "source": "vibration",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "vibration",
+   "target": "failure_prob",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "bearing_wear",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "temperature",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "vibration",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "power_draw",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "acoustic_noise",
+   "target": "failure_prob",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "ambient_temp",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "coolant_pressure",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "coolant_flow",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "load",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "rpm",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "lubricant_level",
+   "truth": false,
+   "verdict": "contradicted"
+  },
+  {
+   "source": "power_draw",
+   "target": "bearing_wear",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "power_draw",
+   "target": "motor_current",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "power_draw",
+   "target": "temperature",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "power_draw",
+   "target": "vibration",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "power_draw",
+   "target": "acoustic_noise",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  },
+  {
+   "source": "power_draw",
+   "target": "failure_prob",
+   "truth": false,
+   "verdict": "insufficient_evidence"
+  }
+ ]
+}

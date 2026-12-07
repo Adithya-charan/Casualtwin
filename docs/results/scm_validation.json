@@ -1,0 +1,436 @@
+{
+  "n_scenarios": 8,
+  "observational_mae": 0.18306643727337296,
+  "interventional_mae": 0.16431405319485282,
+  "effect_mae": 0.08572167159220369,
+  "trap_effect_mae": 0.04441604054635064,
+  "per_intervention_mae": {
+    "coolant_pressure +10%": 0.07637954223961621,
+    "coolant_pressure +20%": 0.03889077308484519,
+    "load -10%": 0.28598036376841063,
+    "rpm -10%": 0.1570468943410245,
+    "lubricant_level +20%": 0.1738395495516175,
+    "temperature -20%": 0.23499481210508277,
+    "vibration -30%": 0.18306643727337296
+  },
+  "per_intervention_effect_mae": {
+    "coolant_pressure +10%": 0.12661522069192674,
+    "coolant_pressure +20%": 0.15514077898504577,
+    "load -10%": 0.14357967915087633,
+    "rpm -10%": 0.06586639364404842,
+    "lubricant_level +20%": 0.020017547580827213,
+    "temperature -20%": 0.08883208109270128,
+    "vibration -30%": 0.0
+  },
+  "scenarios": [
+    {
+      "kind": "coolant_degradation",
+      "no_action": {
+        "predicted": 0.5241226872414322,
+        "actual": 0.9839673015903014
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.1574377312346127,
+          "actual": 0.16052434735966759
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.099295833710774,
+          "actual": 0.09865328826935482
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.30843384790688266,
+          "actual": 0.9467579690313439
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.5241226872414322,
+          "actual": 0.9660420928652002
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.5241226872414322,
+          "actual": 0.978430348739379
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.43951436038486513,
+          "actual": 0.9839673015903014
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.5241226872414322,
+          "actual": 0.9839673015903014
+        }
+      ]
+    },
+    {
+      "kind": "load_spike",
+      "no_action": {
+        "predicted": 0.2672554632924795,
+        "actual": 0.16305789695444073
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.05802910562346142,
+          "actual": 0.08444575326601056
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.03285299723780499,
+          "actual": 0.06915592789261989
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.12552040962966293,
+          "actual": 0.1560250539307052
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.2672554632924795,
+          "actual": 0.10911617592002519
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.2672554632924795,
+          "actual": 0.1497644491274285
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.11510783027074922,
+          "actual": 0.16305789695444073
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.2672554632924795,
+          "actual": 0.16305789695444073
+        }
+      ]
+    },
+    {
+      "kind": "coolant_degradation",
+      "no_action": {
+        "predicted": 0.8420081203653035,
+        "actual": 0.99335925400084
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.197551618779645,
+          "actual": 0.3608663267400623
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.09695045387671453,
+          "actual": 0.186760969490428
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.5514253919996825,
+          "actual": 0.9739219495750042
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.8420081203653035,
+          "actual": 0.9847256684783833
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.8420081203653035,
+          "actual": 0.9913649973059445
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.8677752888570119,
+          "actual": 0.99335925400084
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.8420081203653035,
+          "actual": 0.99335925400084
+        }
+      ]
+    },
+    {
+      "kind": "load_spike",
+      "no_action": {
+        "predicted": 0.263785848593465,
+        "actual": 0.4120673907505514
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.04234456759076888,
+          "actual": 0.13817381559428055
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.02172782200401613,
+          "actual": 0.07946041802489152
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.11236080136958837,
+          "actual": 0.20217689924135862
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.263785848593465,
+          "actual": 0.2633569125273288
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.263785848593465,
+          "actual": 0.36495898964696777
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.10800092272972595,
+          "actual": 0.4120673907505514
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.263785848593465,
+          "actual": 0.4120673907505514
+        }
+      ]
+    },
+    {
+      "kind": "coolant_degradation",
+      "no_action": {
+        "predicted": 0.7678222293784063,
+        "actual": 0.9797090161906541
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.14195038076704036,
+          "actual": 0.17660084479775193
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.06867464524127598,
+          "actual": 0.12087219152456709
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.5032943904838414,
+          "actual": 0.945716318086771
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.7678222293784063,
+          "actual": 0.9578562602239644
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.7678222293784063,
+          "actual": 0.9726003182846237
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.7523979809795284,
+          "actual": 0.9797090161906541
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.7678222293784063,
+          "actual": 0.9797090161906541
+        }
+      ]
+    },
+    {
+      "kind": "load_spike",
+      "no_action": {
+        "predicted": 0.4466019638473854,
+        "actual": 0.6133408470638906
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.08435538546253918,
+          "actual": 0.24692080257900972
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.04694716192709558,
+          "actual": 0.10889758365892196
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.1926613786929957,
+          "actual": 0.3643368731536806
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.4466019638473854,
+          "actual": 0.4555251223273451
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.4466019638473854,
+          "actual": 0.5614032786717824
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.21830664159913515,
+          "actual": 0.6133408470638906
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.4466019638473854,
+          "actual": 0.6133408470638906
+        }
+      ]
+    },
+    {
+      "kind": "coolant_degradation",
+      "no_action": {
+        "predicted": 0.8532125162555996,
+        "actual": 0.9916033315613348
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.23302386324860125,
+          "actual": 0.19359768580066392
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.11801638508772294,
+          "actual": 0.11110140199788504
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.5853446315234754,
+          "actual": 0.977878185817328
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.8532125162555996,
+          "actual": 0.9785684023636269
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.8532125162555996,
+          "actual": 0.9883114672985442
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.8708626064698184,
+          "actual": 0.9916033315613348
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.8532125162555996,
+          "actual": 0.9916033315613348
+        }
+      ]
+    },
+    {
+      "kind": "coolant_degradation",
+      "no_action": {
+        "predicted": 0.9648398428412355,
+        "actual": 0.8809996864682709
+      },
+      "interventions": [
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 10.0,
+          "predicted": 0.4255118192091003,
+          "actual": 0.3397647596188231
+        },
+        {
+          "var": "coolant_pressure",
+          "delta_pct": 20.0,
+          "predicted": 0.18627922789776852,
+          "actual": 0.18070458205478532
+        },
+        {
+          "var": "load",
+          "delta_pct": -10.0,
+          "predicted": 0.8402662835461849,
+          "actual": 0.7401957706289627
+        },
+        {
+          "var": "rpm",
+          "delta_pct": -10.0,
+          "predicted": 0.9648398428412355,
+          "actual": 0.7759829407220228
+        },
+        {
+          "var": "lubricant_level",
+          "delta_pct": 20.0,
+          "predicted": 0.9648398428412355,
+          "actual": 0.8511304948589962
+        },
+        {
+          "var": "temperature",
+          "delta_pct": -20.0,
+          "predicted": 0.995818776487754,
+          "actual": 0.8809996864682709
+        },
+        {
+          "var": "vibration",
+          "delta_pct": -30.0,
+          "predicted": 0.9648398428412355,
+          "actual": 0.8809996864682709
+        }
+      ]
+    }
+  ],
+  "note": "Predicted = SCM do-operator failure probability; actual = simulator hard intervention on the same state, 300 shared-noise futures. effect_mae compares the *change* from no action."
+}

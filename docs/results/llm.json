@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "generator": "template",
+      "model": "",
+      "n": 496,
+      "numeric_faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "uncertainty_compliance": 1.0,
+      "n_low_confidence": 192,
+      "discarded_by_validator": 0.0,
+      "examples_of_failures": []
+    }
+  ]
+}

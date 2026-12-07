@@ -1,0 +1,3200 @@
+{
+  "summary": {
+    "incidents": 58,
+    "needing_a_fix": 45,
+    "failure_prevented_rate": {
+      "causaltwin": 0.8888888888888888,
+      "shap_baseline": 0.6444444444444445
+    },
+    "mean_true_risk_after": {
+      "no_action": 0.5854556328606846,
+      "causaltwin": 0.16221075360157525,
+      "shap_baseline": 0.2723551116901064
+    },
+    "mean_cost": {
+      "causaltwin": 9.581395348837209,
+      "shap_baseline": 20.882885439632897
+    },
+    "oracle_feasible_rate": 1.0,
+    "minimality_cost_ratio_vs_oracle": 2.9527840909090908,
+    "effect_mae_risk": {
+      "twin_recommendation": 0.11828945649017836,
+      "baseline_recommendation": 0.11683067799320139,
+      "all": 0.1175434902133151
+    },
+    "brier": {
+      "causaltwin": 0.24992000773327713,
+      "shap_baseline": 0.37224327908624866
+    },
+    "root_cause_accuracy": 0.8275862068965517,
+    "by_kind": {
+      "bearing_wear_acceleration": {
+        "n": 4,
+        "causaltwin_prevented": 0.5,
+        "baseline_prevented": 0.75
+      },
+      "coolant_degradation": {
+        "n": 36,
+        "causaltwin_prevented": 0.9722222222222222,
+        "baseline_prevented": 0.6666666666666666
+      },
+      "load_spike": {
+        "n": 5,
+        "causaltwin_prevented": 0.6,
+        "baseline_prevented": 0.4
+      }
+    },
+    "ineffective_reported_correctly": 0.5777777777777777
+  },
+  "incidents": [
+    {
+      "seed": 811,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.9,
+      "true_risk_none": 0.2565108197,
+      "twin_pred_none": 0.0125107836,
+      "baseline_pred_none": 0.0672004472,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -5.9691075874,
+      "baseline_true_risk": 0.2565108197,
+      "baseline_cost": 23.8764303495,
+      "baseline_pred_risk": 0.0083517348,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.2666506247,
+      "brier_baseline": 0.241112989,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.2586687649,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 848,
+      "kind": "bearing_wear_acceleration",
+      "severity": 1.0,
+      "true_risk_none": 0.3410385146,
+      "twin_pred_none": 0.0071781986,
+      "baseline_pred_none": 0.0092612914,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": 1.4046147487,
+      "baseline_true_risk": 0.3410385146,
+      "baseline_cost": 5.6184589949,
+      "baseline_pred_risk": 0.0058798803,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.3647396596,
+      "brier_baseline": 0.3632324159,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2967244263,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.54,
+      "true_risk_none": 0.5380057533,
+      "twin_pred_none": 0.3959512057,
+      "baseline_pred_none": 0.4924251671,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -17.8002448561,
+      "baseline_true_risk": 0.5380057533,
+      "baseline_cost": 71.2009794244,
+      "baseline_pred_risk": 0.2459887431,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2698437138,
+      "brier_baseline": 0.2507138636,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2448237247,
+      "twin_plan": "coolant_pressure +5%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1574093376,
+      "twin_pred_risk": 0.1559931732,
+      "twin_cost": 5.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3806,
+          "saved_inr": 627984,
+          "intervention_cost_inr": 5000,
+          "net_inr": 622984
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 71201,
+          "net_inr": -71201
+        },
+        "extra_saved_vs_baseline_inr": 694185
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.59,
+      "true_risk_none": 0.4393019919,
+      "twin_pred_none": 0.8298939407,
+      "baseline_pred_none": 0.0899272161,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -16.5233746193,
+      "baseline_true_risk": 0.4393019919,
+      "baseline_cost": 66.0934984772,
+      "baseline_pred_risk": 0.7653891655,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3962179921,
+      "brier_baseline": 0.3716847726,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2729786428,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2196342944,
+      "twin_pred_risk": 0.2989439369,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2197,
+          "saved_inr": 362452,
+          "intervention_cost_inr": 7000,
+          "net_inr": 355452
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 66093,
+          "net_inr": -66093
+        },
+        "extra_saved_vs_baseline_inr": 421545
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.68,
+      "true_risk_none": 0.6130933227,
+      "twin_pred_none": 0.8549990252,
+      "baseline_pred_none": 0.0051573527,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -14.4820844442,
+      "baseline_true_risk": 0.6130933227,
+      "baseline_cost": 57.9283377769,
+      "baseline_pred_risk": 0.7489598391,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2955578622,
+      "brier_baseline": 0.607033579,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2905602854,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1333536623,
+      "twin_pred_risk": 0.2633729068,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4797,
+          "saved_inr": 791570,
+          "intervention_cost_inr": 8000,
+          "net_inr": 783570
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 57928,
+          "net_inr": -57928
+        },
+        "extra_saved_vs_baseline_inr": 841499
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.58,
+      "true_risk_none": 0.4493150052,
+      "twin_pred_none": 0.9425326704,
+      "baseline_pred_none": 0.2456845736,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -13.6320279197,
+      "baseline_true_risk": 0.4493150052,
+      "baseline_cost": 54.5281116789,
+      "baseline_pred_risk": 0.9163547125,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.481237778,
+      "brier_baseline": 0.294331102,
+      "oracle_feasible": true,
+      "oracle_cost": 8.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2689137441,
+      "twin_plan": "coolant_pressure +11%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1856348043,
+      "twin_pred_risk": 0.2874242615,
+      "twin_cost": 11.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2637,
+          "saved_inr": 435072,
+          "intervention_cost_inr": 11000,
+          "net_inr": 424072
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 54528,
+          "net_inr": -54528
+        },
+        "extra_saved_vs_baseline_inr": 478600
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.79,
+      "true_risk_none": 0.7531679033,
+      "twin_pred_none": 0.8835684127,
+      "baseline_pred_none": 0.356168677,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -14.3116346301,
+      "baseline_true_risk": 0.7531679033,
+      "baseline_cost": 57.2465385202,
+      "baseline_pred_risk": 0.8464839158,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2104547664,
+      "brier_baseline": 0.34068536,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2917587857,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1929072481,
+      "twin_pred_risk": 0.3021301858,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.5603,
+          "saved_inr": 924430,
+          "intervention_cost_inr": 8000,
+          "net_inr": 916430
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 57247,
+          "net_inr": -57247
+        },
+        "extra_saved_vs_baseline_inr": 973677
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.81,
+      "true_risk_none": 0.6023567946,
+      "twin_pred_none": 0.8714787075,
+      "baseline_pred_none": 0.0221771295,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -11.2429165445,
+      "baseline_true_risk": 0.6023567946,
+      "baseline_cost": 44.9716661782,
+      "baseline_pred_risk": 0.7890550858,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2864589167,
+      "brier_baseline": 0.6089196135,
+      "oracle_feasible": true,
+      "oracle_cost": 5.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2595090281,
+      "twin_plan": "coolant_pressure +11%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.117442554,
+      "twin_pred_risk": 0.28239025,
+      "twin_cost": 11.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4849,
+          "saved_inr": 800108,
+          "intervention_cost_inr": 11000,
+          "net_inr": 789108
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 44972,
+          "net_inr": -44972
+        },
+        "extra_saved_vs_baseline_inr": 834080
+      }
+    },
+    {
+      "seed": 850,
+      "kind": "load_spike",
+      "severity": 0.99,
+      "true_risk_none": 0.5947749115,
+      "twin_pred_none": 0.4261163293,
+      "baseline_pred_none": 2.96834e-05,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -16.8320684467,
+      "baseline_true_risk": 0.5947749115,
+      "baseline_cost": 67.3282737868,
+      "baseline_pred_risk": 0.113763611,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2682652997,
+      "brier_baseline": 0.586631839,
+      "oracle_feasible": true,
+      "oracle_cost": 9.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2992620255,
+      "twin_plan": "coolant_pressure +6%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.4108071658,
+      "twin_pred_risk": 0.1674884507,
+      "twin_cost": 6.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.184,
+          "saved_inr": 303547,
+          "intervention_cost_inr": 6000,
+          "net_inr": 297547
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 67328,
+          "net_inr": -67328
+        },
+        "extra_saved_vs_baseline_inr": 364875
+      }
+    },
+    {
+      "seed": 887,
+      "kind": "load_spike",
+      "severity": 0.9,
+      "true_risk_none": 0.2821011568,
+      "twin_pred_none": 0.3974428115,
+      "baseline_pred_none": 0.000203561,
+      "baseline_var": "temperature",
+      "baseline_top_feature": "temperature",
+      "baseline_delta": -13.8598813228,
+      "baseline_true_risk": 0.2821011568,
+      "baseline_cost": 55.4395252912,
+      "baseline_pred_risk": 0.0934615319,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2201788161,
+      "brier_baseline": 0.3032098811,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.2827779464,
+      "twin_plan": "coolant_pressure +3%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1806540536,
+      "twin_pred_risk": 0.1465820648,
+      "twin_cost": 3.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.1014,
+          "saved_inr": 167388,
+          "intervention_cost_inr": 3000,
+          "net_inr": 164388
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 55440,
+          "net_inr": -55440
+        },
+        "extra_saved_vs_baseline_inr": 219827
+      }
+    },
+    {
+      "seed": 774,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.9,
+      "true_risk_none": 0.1400934437,
+      "twin_pred_none": 0.0042797759,
+      "baseline_pred_none": 0.0005223258,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 1.3023832982,
+      "baseline_true_risk": 0.1420936337,
+      "baseline_cost": 1.3023832982,
+      "baseline_pred_risk": 0.0055594996,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.1850872001,
+      "brier_baseline": 0.1864719379,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.143138864,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.73,
+      "true_risk_none": 0.8793267014,
+      "twin_pred_none": 0.3322520229,
+      "baseline_pred_none": 0.0060341916,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 18.7798981151,
+      "baseline_true_risk": 0.0569076492,
+      "baseline_cost": 18.7798981151,
+      "baseline_pred_risk": 0.0414808643,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3977996075,
+      "brier_baseline": 0.8463644965,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2525467496,
+      "twin_plan": "coolant_pressure +11%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0760871226,
+      "twin_pred_risk": 0.0721590314,
+      "twin_cost": 11.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.8032,
+          "saved_inr": 1325345,
+          "intervention_cost_inr": 11000,
+          "net_inr": 1314345
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.8224,
+          "saved_inr": 1356991,
+          "intervention_cost_inr": 18780,
+          "net_inr": 1338212
+        },
+        "extra_saved_vs_baseline_inr": -23866
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.63,
+      "true_risk_none": 0.5731941889,
+      "twin_pred_none": 0.75725359,
+      "baseline_pred_none": 0.0124873736,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0929299943,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0500880367,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2767338591,
+      "brier_baseline": 0.5624204969,
+      "oracle_feasible": true,
+      "oracle_cost": 7.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.276366149,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2704751375,
+      "twin_pred_risk": 0.2641361932,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3027,
+          "saved_inr": 499486,
+          "intervention_cost_inr": 7000,
+          "net_inr": 492486
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4803,
+          "saved_inr": 792436,
+          "intervention_cost_inr": 20000,
+          "net_inr": 772436
+        },
+        "extra_saved_vs_baseline_inr": -279949
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.94,
+      "true_risk_none": 0.9657784732,
+      "twin_pred_none": 0.750664016,
+      "baseline_pred_none": 0.9934181786,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0817675215,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0765112667,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.0872348345,
+      "brier_baseline": 0.0493851382,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2607337604,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1725117758,
+      "twin_pred_risk": 0.2548622359,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.7933,
+          "saved_inr": 1308890,
+          "intervention_cost_inr": 8000,
+          "net_inr": 1300890
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.884,
+          "saved_inr": 1458618,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1438618
+        },
+        "extra_saved_vs_baseline_inr": -137728
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.64,
+      "true_risk_none": 0.5936138452,
+      "twin_pred_none": 0.925828688,
+      "baseline_pred_none": 0.9987423994,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1463198543,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0771531464,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3291311864,
+      "brier_baseline": 0.3790458051,
+      "oracle_feasible": true,
+      "oracle_cost": 9.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2806875176,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2762954724,
+      "twin_pred_risk": 0.2936704425,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3173,
+          "saved_inr": 523575,
+          "intervention_cost_inr": 9000,
+          "net_inr": 514575
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4473,
+          "saved_inr": 738035,
+          "intervention_cost_inr": 20000,
+          "net_inr": 718035
+        },
+        "extra_saved_vs_baseline_inr": -203460
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.89,
+      "true_risk_none": 0.9334311327,
+      "twin_pred_none": 0.8325475978,
+      "baseline_pred_none": 0.7553876097,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1309086933,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0645203712,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.0834649066,
+      "brier_baseline": 0.1023998231,
+      "oracle_feasible": true,
+      "oracle_cost": 8.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2825751756,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.3297636754,
+      "twin_pred_risk": 0.2966085236,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.6037,
+          "saved_inr": 996051,
+          "intervention_cost_inr": 7000,
+          "net_inr": 989051
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.8025,
+          "saved_inr": 1324162,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1304162
+        },
+        "extra_saved_vs_baseline_inr": -315111
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.74,
+      "true_risk_none": 0.3293735098,
+      "twin_pred_none": 0.5242752938,
+      "baseline_pred_none": 0.9977660535,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0276362317,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0404379166,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2586810545,
+      "brier_baseline": 0.6636930619,
+      "oracle_feasible": true,
+      "oracle_cost": 1.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.1958348659,
+      "twin_plan": "coolant_pressure +6%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0548675674,
+      "twin_pred_risk": 0.2568205018,
+      "twin_cost": 6.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2745,
+          "saved_inr": 452935,
+          "intervention_cost_inr": 6000,
+          "net_inr": 446935
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.3017,
+          "saved_inr": 497867,
+          "intervention_cost_inr": 20000,
+          "net_inr": 477867
+        },
+        "extra_saved_vs_baseline_inr": -30932
+      }
+    },
+    {
+      "seed": 702,
+      "kind": "load_spike",
+      "severity": 0.73,
+      "true_risk_none": 0.1470307106,
+      "twin_pred_none": 0.1536432786,
+      "baseline_pred_none": 0.000552965,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 1.4440677193,
+      "baseline_true_risk": 0.126323144,
+      "baseline_cost": 1.4440677193,
+      "baseline_pred_risk": 0.1246349637,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.145985632,
+      "brier_baseline": 0.1764715915,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.1487606361,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0541922931,
+      "twin_pred_risk": 0.0171348793,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.0928,
+          "saved_inr": 153183,
+          "intervention_cost_inr": 20000,
+          "net_inr": 133183
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0207,
+          "saved_inr": 34167,
+          "intervention_cost_inr": 1444,
+          "net_inr": 32723
+        },
+        "extra_saved_vs_baseline_inr": 100460
+      }
+    },
+    {
+      "seed": 776,
+      "kind": "load_spike",
+      "severity": 0.95,
+      "true_risk_none": 0.7027844447,
+      "twin_pred_none": 0.6059037646,
+      "baseline_pred_none": 0.0065751149,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 5.4418196271,
+      "baseline_true_risk": 0.557422621,
+      "baseline_cost": 5.4418196271,
+      "baseline_pred_risk": 0.1478150006,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2216782019,
+      "brier_baseline": 0.6776800743,
+      "oracle_feasible": true,
+      "oracle_cost": 11.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2950506638,
+      "twin_plan": "coolant_pressure +3%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.6859453336,
+      "twin_pred_risk": 0.2562551645,
+      "twin_cost": 3.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.0168,
+          "saved_inr": 27785,
+          "intervention_cost_inr": 3000,
+          "net_inr": 24785
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1454,
+          "saved_inr": 239847,
+          "intervention_cost_inr": 5442,
+          "net_inr": 234405
+        },
+        "extra_saved_vs_baseline_inr": -209621
+      }
+    },
+    {
+      "seed": 811,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.67,
+      "true_risk_none": 0.2466124026,
+      "twin_pred_none": 0.0633430278,
+      "baseline_pred_none": 0.0130814853,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 8.7861827545,
+      "baseline_true_risk": 0.1143852815,
+      "baseline_cost": 8.7861827545,
+      "baseline_pred_risk": 0.0153206548,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.2427181506,
+      "brier_baseline": 0.2663532466,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.2468560125,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0406650302,
+      "twin_pred_risk": 0.0053643182,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2059,
+          "saved_inr": 339813,
+          "intervention_cost_inr": 20000,
+          "net_inr": 319813
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1322,
+          "saved_inr": 218175,
+          "intervention_cost_inr": 8786,
+          "net_inr": 209389
+        },
+        "extra_saved_vs_baseline_inr": 110425
+      }
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.63,
+      "true_risk_none": 0.7780765015,
+      "twin_pred_none": 0.6461790442,
+      "baseline_pred_none": 0.9244993533,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0532696646,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0782386259,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.1992533178,
+      "brier_baseline": 0.22078002,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2668106364,
+      "twin_plan": "coolant_pressure +6%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1683989798,
+      "twin_pred_risk": 0.2654954429,
+      "twin_cost": 6.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.6097,
+          "saved_inr": 1005968,
+          "intervention_cost_inr": 6000,
+          "net_inr": 999968
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.7248,
+          "saved_inr": 1195931,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1175931
+        },
+        "extra_saved_vs_baseline_inr": -175963
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.79,
+      "true_risk_none": 0.8315919825,
+      "twin_pred_none": 0.8679807139,
+      "baseline_pred_none": 0.9324219506,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1569138032,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.2548397533,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.1474489441,
+      "brier_baseline": 0.157355882,
+      "oracle_feasible": true,
+      "oracle_cost": 10.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2743856041,
+      "twin_plan": "coolant_pressure +17%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1653927466,
+      "twin_pred_risk": 0.290054099,
+      "twin_cost": 17.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.6662,
+          "saved_inr": 1099229,
+          "intervention_cost_inr": 17000,
+          "net_inr": 1082229
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.6747,
+          "saved_inr": 1113219,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1093219
+        },
+        "extra_saved_vs_baseline_inr": -10990
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.67,
+      "true_risk_none": 0.5720497266,
+      "twin_pred_none": 0.7631720898,
+      "baseline_pred_none": 0.9468237464,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0629058178,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0917904284,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2718885727,
+      "brier_baseline": 0.369223186,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2546366819,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1018141894,
+      "twin_pred_risk": 0.2745623432,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4702,
+          "saved_inr": 775889,
+          "intervention_cost_inr": 9000,
+          "net_inr": 766889
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.5091,
+          "saved_inr": 840087,
+          "intervention_cost_inr": 20000,
+          "net_inr": 820087
+        },
+        "extra_saved_vs_baseline_inr": -53199
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.71,
+      "true_risk_none": 0.537275529,
+      "twin_pred_none": 0.829178391,
+      "baseline_pred_none": 0.9081148203,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0866049289,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.1406482071,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3276350966,
+      "brier_baseline": 0.37846699,
+      "oracle_feasible": true,
+      "oracle_cost": 5.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2496585678,
+      "twin_plan": "coolant_pressure +11%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1088918718,
+      "twin_pred_risk": 0.2804543591,
+      "twin_cost": 11.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4284,
+          "saved_inr": 706833,
+          "intervention_cost_inr": 11000,
+          "net_inr": 695833
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4507,
+          "saved_inr": 743606,
+          "intervention_cost_inr": 20000,
+          "net_inr": 723606
+        },
+        "extra_saved_vs_baseline_inr": -27773
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.6,
+      "true_risk_none": 0.4112452114,
+      "twin_pred_none": 0.5395177065,
+      "baseline_pred_none": 0.9596240518,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0343110795,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0946708998,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2576210308,
+      "brier_baseline": 0.5317299569,
+      "oracle_feasible": true,
+      "oracle_cost": 2.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2490070585,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0771011267,
+      "twin_pred_risk": 0.2927070777,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3341,
+          "saved_inr": 551338,
+          "intervention_cost_inr": 7000,
+          "net_inr": 544338
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.3769,
+          "saved_inr": 621941,
+          "intervention_cost_inr": 20000,
+          "net_inr": 601941
+        },
+        "extra_saved_vs_baseline_inr": -57604
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.75,
+      "true_risk_none": 0.3548266068,
+      "twin_pred_none": 0.6124946102,
+      "baseline_pred_none": 0.7633015376,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0308630813,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0982605704,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2934035641,
+      "brier_baseline": 0.3912967867,
+      "oracle_feasible": true,
+      "oracle_cost": 1.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2173795846,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0464085295,
+      "twin_pred_risk": 0.2935120452,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3084,
+          "saved_inr": 508890,
+          "intervention_cost_inr": 8000,
+          "net_inr": 500890
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.324,
+          "saved_inr": 534540,
+          "intervention_cost_inr": 20000,
+          "net_inr": 514540
+        },
+        "extra_saved_vs_baseline_inr": -13650
+      }
+    },
+    {
+      "seed": 702,
+      "kind": "load_spike",
+      "severity": 0.79,
+      "true_risk_none": 0.3111620677,
+      "twin_pred_none": 0.166962222,
+      "baseline_pred_none": 0.3772073366,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 1.9239188409,
+      "baseline_true_risk": 0.1982887757,
+      "baseline_cost": 1.9239188409,
+      "baseline_pred_risk": 0.1386530154,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2476813171,
+      "brier_baseline": 0.2233285326,
+      "oracle_feasible": true,
+      "oracle_cost": 1.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2398544001,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0434649394,
+      "twin_pred_risk": 0.0354269484,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2677,
+          "saved_inr": 441700,
+          "intervention_cost_inr": 20000,
+          "net_inr": 421700
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1129,
+          "saved_inr": 186241,
+          "intervention_cost_inr": 1924,
+          "net_inr": 184317
+        },
+        "extra_saved_vs_baseline_inr": 237383
+      }
+    },
+    {
+      "seed": 776,
+      "kind": "load_spike",
+      "severity": 0.7,
+      "true_risk_none": 0.3748830393,
+      "twin_pred_none": 0.3654944869,
+      "baseline_pred_none": 0.3996821275,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "coolant_pressure",
+      "baseline_delta": 5.0811871137,
+      "baseline_true_risk": 0.1911876101,
+      "baseline_cost": 5.0811871137,
+      "baseline_pred_risk": 0.1590044882,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2376038167,
+      "brier_baseline": 0.2373249578,
+      "oracle_feasible": true,
+      "oracle_cost": 2.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2966869046,
+      "twin_plan": "coolant_pressure +12%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.091997785,
+      "twin_pred_risk": 0.0856115696,
+      "twin_cost": 12.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2829,
+          "saved_inr": 466761,
+          "intervention_cost_inr": 12000,
+          "net_inr": 454761
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1837,
+          "saved_inr": 303097,
+          "intervention_cost_inr": 5081,
+          "net_inr": 298016
+        },
+        "extra_saved_vs_baseline_inr": 156744
+      }
+    },
+    {
+      "seed": 774,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.93,
+      "true_risk_none": 0.1657464588,
+      "twin_pred_none": 0.0133399921,
+      "baseline_pred_none": 0.0665981298,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 4.0205991635,
+      "baseline_true_risk": 0.1285163826,
+      "baseline_cost": 4.0205991635,
+      "baseline_pred_risk": 0.0108264228,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.2013307587,
+      "brier_baseline": 0.1835747506,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.1688048029,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 848,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.86,
+      "true_risk_none": 0.3870657719,
+      "twin_pred_none": 0.0409350094,
+      "baseline_pred_none": 0.9134802871,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 5.1702915693,
+      "baseline_true_risk": 0.2485654699,
+      "baseline_cost": 5.1702915693,
+      "baseline_pred_risk": 0.0173323757,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.3597463677,
+      "brier_baseline": 0.511931611,
+      "oracle_feasible": true,
+      "oracle_cost": 5.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2612131253,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0683075341,
+      "twin_pred_risk": 0.0047363203,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3188,
+          "saved_inr": 525951,
+          "intervention_cost_inr": 20000,
+          "net_inr": 505951
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1385,
+          "saved_inr": 228525,
+          "intervention_cost_inr": 5170,
+          "net_inr": 223355
+        },
+        "extra_saved_vs_baseline_inr": 282596
+      }
+    },
+    {
+      "seed": 885,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.73,
+      "true_risk_none": 0.3568427849,
+      "twin_pred_none": 0.0426145659,
+      "baseline_pred_none": 0.8298998589,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 6.7047357173,
+      "baseline_true_risk": 0.1619527842,
+      "baseline_cost": 6.7047357173,
+      "baseline_pred_risk": 0.0123390986,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.33418275,
+      "brier_baseline": 0.449006545,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2595554966,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.047989797,
+      "twin_pred_risk": 0.003577193,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3089,
+          "saved_inr": 509607,
+          "intervention_cost_inr": 20000,
+          "net_inr": 489607
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.1949,
+          "saved_inr": 321569,
+          "intervention_cost_inr": 6705,
+          "net_inr": 314864
+        },
+        "extra_saved_vs_baseline_inr": 174744
+      }
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.79,
+      "true_risk_none": 0.9535657237,
+      "twin_pred_none": 0.6091523596,
+      "baseline_pred_none": 0.936894052,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1129607049,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.1215515405,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.1694985732,
+      "brier_baseline": 0.070972782,
+      "oracle_feasible": true,
+      "oracle_cost": 7.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2789149641,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2335538293,
+      "twin_pred_risk": 0.2800367863,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.72,
+          "saved_inr": 1188020,
+          "intervention_cost_inr": 8000,
+          "net_inr": 1180020
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.8406,
+          "saved_inr": 1386998,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1366998
+        },
+        "extra_saved_vs_baseline_inr": -186979
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.57,
+      "true_risk_none": 0.4608375635,
+      "twin_pred_none": 0.7482099799,
+      "baseline_pred_none": 0.9752241425,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0983228299,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.114043485,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3231913265,
+      "brier_baseline": 0.4980151122,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2815509623,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1675711474,
+      "twin_pred_risk": 0.2680142514,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2933,
+          "saved_inr": 483890,
+          "intervention_cost_inr": 9000,
+          "net_inr": 474890
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.3625,
+          "saved_inr": 598149,
+          "intervention_cost_inr": 20000,
+          "net_inr": 578149
+        },
+        "extra_saved_vs_baseline_inr": -103260
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.9,
+      "true_risk_none": 0.9506558019,
+      "twin_pred_none": 0.7028043827,
+      "baseline_pred_none": 0.9916075278,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0623268518,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0977287925,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.1153658193,
+      "brier_baseline": 0.065618104,
+      "oracle_feasible": true,
+      "oracle_cost": 5.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2547619891,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1335871698,
+      "twin_pred_risk": 0.2629432825,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.8171,
+          "saved_inr": 1348163,
+          "intervention_cost_inr": 8000,
+          "net_inr": 1340163
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.8883,
+          "saved_inr": 1465743,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1445743
+        },
+        "extra_saved_vs_baseline_inr": -105580
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.69,
+      "true_risk_none": 0.4602126986,
+      "twin_pred_none": 0.7422854287,
+      "baseline_pred_none": 0.9659995055,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0683101496,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.108983583,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3135479375,
+      "brier_baseline": 0.4764755293,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2413324339,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1005147013,
+      "twin_pred_risk": 0.2624830994,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3597,
+          "saved_inr": 593502,
+          "intervention_cost_inr": 9000,
+          "net_inr": 584502
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.3919,
+          "saved_inr": 646639,
+          "intervention_cost_inr": 20000,
+          "net_inr": 626639
+        },
+        "extra_saved_vs_baseline_inr": -42138
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.7,
+      "true_risk_none": 0.4851953855,
+      "twin_pred_none": 0.626955285,
+      "baseline_pred_none": 0.9428293612,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0482338896,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0914013335,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2652712758,
+      "brier_baseline": 0.4431456474,
+      "oracle_feasible": true,
+      "oracle_cost": 2.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2697704401,
+      "twin_plan": "coolant_pressure +6%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1061604084,
+      "twin_pred_risk": 0.2946183843,
+      "twin_cost": 6.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.379,
+          "saved_inr": 625408,
+          "intervention_cost_inr": 6000,
+          "net_inr": 619408
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.437,
+          "saved_inr": 720986,
+          "intervention_cost_inr": 20000,
+          "net_inr": 700986
+        },
+        "extra_saved_vs_baseline_inr": -81579
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.78,
+      "true_risk_none": 0.4472934341,
+      "twin_pred_none": 0.6247396374,
+      "baseline_pred_none": 0.5971100603,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0442493772,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.1146248223,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2722127578,
+      "brier_baseline": 0.264609567,
+      "oracle_feasible": true,
+      "oracle_cost": 2.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2328531401,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0603201779,
+      "twin_pred_risk": 0.2717656013,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.387,
+          "saved_inr": 638506,
+          "intervention_cost_inr": 9000,
+          "net_inr": 629506
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.403,
+          "saved_inr": 665023,
+          "intervention_cost_inr": 20000,
+          "net_inr": 645023
+        },
+        "extra_saved_vs_baseline_inr": -15517
+      }
+    },
+    {
+      "seed": 776,
+      "kind": "load_spike",
+      "severity": 0.57,
+      "true_risk_none": 0.1427424715,
+      "twin_pred_none": 0.2341858222,
+      "baseline_pred_none": 0.4957201485,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 4.1498863244,
+      "baseline_true_risk": 0.0752053711,
+      "baseline_cost": 4.1498863244,
+      "baseline_pred_risk": 0.1312344286,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.1576244814,
+      "brier_baseline": 0.2473933415,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.1443220014,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.028098962,
+      "twin_pred_risk": 0.0251053722,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.1146,
+          "saved_inr": 189162,
+          "intervention_cost_inr": 20000,
+          "net_inr": 169162
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0675,
+          "saved_inr": 111436,
+          "intervention_cost_inr": 4150,
+          "net_inr": 107286
+        },
+        "extra_saved_vs_baseline_inr": 61875
+      }
+    },
+    {
+      "seed": 811,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.81,
+      "true_risk_none": 0.1873332294,
+      "twin_pred_none": 0.0313509162,
+      "baseline_pred_none": 0.0007704564,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 1.9205647226,
+      "baseline_true_risk": 0.1849720283,
+      "baseline_cost": 0.9602823613,
+      "baseline_pred_risk": 0.031296333,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.2040641496,
+      "brier_baseline": 0.2163333958,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.1887660087,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.6,
+      "true_risk_none": 0.7231770578,
+      "twin_pred_none": 0.5868715726,
+      "baseline_pred_none": 0.1959815233,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": -1.1263268581,
+      "baseline_true_risk": 0.7250634936,
+      "baseline_cost": 0.5631634291,
+      "baseline_pred_risk": 0.5783920227,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2204814658,
+      "brier_baseline": 0.4721417843,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2707125948,
+      "twin_plan": "coolant_pressure +4%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2079061988,
+      "twin_pred_risk": 0.2786203349,
+      "twin_cost": 4.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.5153,
+          "saved_inr": 850197,
+          "intervention_cost_inr": 4000,
+          "net_inr": 846197
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 563,
+          "net_inr": -563
+        },
+        "extra_saved_vs_baseline_inr": 846760
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.64,
+      "true_risk_none": 0.4716879589,
+      "twin_pred_none": 0.5536035008,
+      "baseline_pred_none": 0.0016432266,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": -1.4364883163,
+      "baseline_true_risk": 0.4758748535,
+      "baseline_cost": 0.7182441582,
+      "baseline_pred_risk": 0.5449715723,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2535880486,
+      "brier_baseline": 0.4917147166,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2468316868,
+      "twin_plan": "coolant_pressure +6%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1107075373,
+      "twin_pred_risk": 0.2659471766,
+      "twin_cost": 6.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.361,
+          "saved_inr": 595618,
+          "intervention_cost_inr": 6000,
+          "net_inr": 589618
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 718,
+          "net_inr": -718
+        },
+        "extra_saved_vs_baseline_inr": 590336
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.81,
+      "true_risk_none": 0.8067885375,
+      "twin_pred_none": 0.6888317805,
+      "baseline_pred_none": 0.0942351935,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": -5.0753198286,
+      "baseline_true_risk": 0.8173834697,
+      "baseline_cost": 2.5376599143,
+      "baseline_pred_risk": 0.6809523246,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.1773938872,
+      "brier_baseline": 0.6472835673,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2554429234,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1024107631,
+      "twin_pred_risk": 0.2909784488,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.7044,
+          "saved_inr": 1162223,
+          "intervention_cost_inr": 8000,
+          "net_inr": 1154223
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 2538,
+          "net_inr": -2538
+        },
+        "extra_saved_vs_baseline_inr": 1156761
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.75,
+      "true_risk_none": 0.6286911845,
+      "twin_pred_none": 0.8821037037,
+      "baseline_pred_none": 0.0660043639,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": -2.4457541773,
+      "baseline_true_risk": 0.6347783699,
+      "baseline_cost": 1.2228770887,
+      "baseline_pred_risk": 0.8780078275,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2813721293,
+      "brier_baseline": 0.5685509029,
+      "oracle_feasible": true,
+      "oracle_cost": 7.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2555814914,
+      "twin_plan": "coolant_pressure +13%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1424958073,
+      "twin_pred_risk": 0.2977835164,
+      "twin_cost": 13.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4862,
+          "saved_inr": 802222,
+          "intervention_cost_inr": 13000,
+          "net_inr": 789222
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 1223,
+          "net_inr": -1223
+        },
+        "extra_saved_vs_baseline_inr": 790445
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.51,
+      "true_risk_none": 0.3433418704,
+      "twin_pred_none": 0.5168845996,
+      "baseline_pred_none": 0.6922297052,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 1.4173285071,
+      "baseline_true_risk": 0.3398987271,
+      "baseline_cost": 0.7086642535,
+      "baseline_pred_risk": 0.5082874023,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2551253416,
+      "brier_baseline": 0.3420581084,
+      "oracle_feasible": true,
+      "oracle_cost": 3.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2478797317,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0865392101,
+      "twin_pred_risk": 0.1957486191,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2568,
+          "saved_inr": 423724,
+          "intervention_cost_inr": 9000,
+          "net_inr": 414724
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0034,
+          "saved_inr": 5681,
+          "intervention_cost_inr": 709,
+          "net_inr": 4973
+        },
+        "extra_saved_vs_baseline_inr": 409752
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.96,
+      "true_risk_none": 0.9302364888,
+      "twin_pred_none": 0.957791617,
+      "baseline_pred_none": 0.0368325373,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": -4.5701678829,
+      "baseline_true_risk": 0.9339944833,
+      "baseline_cost": 2.2850839415,
+      "baseline_pred_risk": 0.9561445352,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.0750282063,
+      "brier_baseline": 0.8535847671,
+      "oracle_feasible": true,
+      "oracle_cost": 11.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2677410935,
+      "twin_plan": "coolant_pressure +18%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1766053399,
+      "twin_pred_risk": 0.2994134814,
+      "twin_cost": 18.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.7536,
+          "saved_inr": 1243491,
+          "intervention_cost_inr": 18000,
+          "net_inr": 1225491
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0,
+          "saved_inr": 0,
+          "intervention_cost_inr": 2285,
+          "net_inr": -2285
+        },
+        "extra_saved_vs_baseline_inr": 1227776
+      }
+    },
+    {
+      "seed": 776,
+      "kind": "load_spike",
+      "severity": 0.56,
+      "true_risk_none": 0.1408283675,
+      "twin_pred_none": 0.1731863693,
+      "baseline_pred_none": 0.9391810123,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 0.7430847082,
+      "baseline_true_risk": 0.1399081683,
+      "baseline_cost": 0.3715423541,
+      "baseline_pred_risk": 0.1699388787,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.1520039406,
+      "brier_baseline": 0.7181000626,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.1423823516,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0276179469,
+      "twin_pred_risk": 0.0202034358,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.1132,
+          "saved_inr": 186797,
+          "intervention_cost_inr": 20000,
+          "net_inr": 166797
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0009,
+          "saved_inr": 1518,
+          "intervention_cost_inr": 372,
+          "net_inr": 1147
+        },
+        "extra_saved_vs_baseline_inr": 165650
+      }
+    },
+    {
+      "seed": 850,
+      "kind": "load_spike",
+      "severity": 0.89,
+      "true_risk_none": 0.4353351282,
+      "twin_pred_none": 0.3122722133,
+      "baseline_pred_none": 0.9749870737,
+      "baseline_var": "lubricant_level",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 0.4601457297,
+      "baseline_true_risk": 0.4338197095,
+      "baseline_cost": 0.2300728649,
+      "baseline_pred_risk": 0.306336917,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "temperature",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2714750175,
+      "brier_baseline": 0.5104451056,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2793760257,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0924457298,
+      "twin_pred_risk": 0.0621813767,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3429,
+          "saved_inr": 565768,
+          "intervention_cost_inr": 20000,
+          "net_inr": 545768
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0015,
+          "saved_inr": 2500,
+          "intervention_cost_inr": 230,
+          "net_inr": 2270
+        },
+        "extra_saved_vs_baseline_inr": 543497
+      }
+    },
+    {
+      "seed": 774,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.9,
+      "true_risk_none": 0.1379741588,
+      "twin_pred_none": 0.0076957977,
+      "baseline_pred_none": 0.0876760044,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 1.5535052464,
+      "baseline_true_risk": 0.1324716277,
+      "baseline_cost": 1.5535052464,
+      "baseline_pred_risk": 0.0097400281,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.1805707662,
+      "brier_baseline": 0.1588725468,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.140975645,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 885,
+      "kind": "bearing_wear_acceleration",
+      "severity": 0.97,
+      "true_risk_none": 0.3862095202,
+      "twin_pred_none": 0.0100013525,
+      "baseline_pred_none": 0.1320587818,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 3.4463633125,
+      "baseline_true_risk": 0.2735456154,
+      "baseline_cost": 3.4463633125,
+      "baseline_pred_risk": 0.0091434611,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration",
+        "temperature",
+        "load",
+        "coolant_pressure"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "bearing_wear",
+      "brier_twin": 0.3757656568,
+      "brier_baseline": 0.2995277891,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2558822661,
+      "twin_plan": null,
+      "twin_vars": null,
+      "twin_true_risk": null,
+      "twin_pred_risk": null,
+      "twin_cost": null,
+      "twin_safe": null,
+      "impact": null
+    },
+    {
+      "seed": 701,
+      "kind": "coolant_degradation",
+      "severity": 0.78,
+      "true_risk_none": 0.9437422287,
+      "twin_pred_none": 0.5454759991,
+      "baseline_pred_none": 0.9674659498,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1026712165,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0902611151,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2138682273,
+      "brier_baseline": 0.0758530164,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2985961656,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2459111875,
+      "twin_pred_risk": 0.2609381305,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.6978,
+          "saved_inr": 1151421,
+          "intervention_cost_inr": 7000,
+          "net_inr": 1144421
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.8411,
+          "saved_inr": 1387767,
+          "intervention_cost_inr": 20000,
+          "net_inr": 1367767
+        },
+        "extra_saved_vs_baseline_inr": -223346
+      }
+    },
+    {
+      "seed": 738,
+      "kind": "coolant_degradation",
+      "severity": 0.6,
+      "true_risk_none": 0.5067653162,
+      "twin_pred_none": 0.7421828527,
+      "baseline_pred_none": 0.8791439307,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1032396628,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0768044674,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2957361153,
+      "brier_baseline": 0.3735291105,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2864442127,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.2333359152,
+      "twin_pred_risk": 0.3067825559,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2734,
+          "saved_inr": 451159,
+          "intervention_cost_inr": 7000,
+          "net_inr": 444159
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4035,
+          "saved_inr": 665817,
+          "intervention_cost_inr": 20000,
+          "net_inr": 645817
+        },
+        "extra_saved_vs_baseline_inr": -201659
+      }
+    },
+    {
+      "seed": 775,
+      "kind": "coolant_degradation",
+      "severity": 0.71,
+      "true_risk_none": 0.7126293149,
+      "twin_pred_none": 0.8084183264,
+      "baseline_pred_none": 0.9652458923,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.1036230963,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0923604628,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.215586167,
+      "brier_baseline": 0.2710504655,
+      "oracle_feasible": true,
+      "oracle_cost": 6.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2909456618,
+      "twin_plan": "coolant_pressure +9%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1756862235,
+      "twin_pred_risk": 0.2878500564,
+      "twin_cost": 9.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.5369,
+          "saved_inr": 885956,
+          "intervention_cost_inr": 9000,
+          "net_inr": 876956
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.609,
+          "saved_inr": 1004860,
+          "intervention_cost_inr": 20000,
+          "net_inr": 984860
+        },
+        "extra_saved_vs_baseline_inr": -107904
+      }
+    },
+    {
+      "seed": 812,
+      "kind": "coolant_degradation",
+      "severity": 0.7,
+      "true_risk_none": 0.4801995929,
+      "twin_pred_none": 0.728684712,
+      "baseline_pred_none": 0.6809259039,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0728085089,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.0903733505,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3022966975,
+      "brier_baseline": 0.2827341827,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2577309489,
+      "twin_plan": "coolant_pressure +8%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1207627481,
+      "twin_pred_risk": 0.2745197637,
+      "twin_cost": 8.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.3594,
+          "saved_inr": 593071,
+          "intervention_cost_inr": 8000,
+          "net_inr": 585071
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4074,
+          "saved_inr": 672195,
+          "intervention_cost_inr": 20000,
+          "net_inr": 652195
+        },
+        "extra_saved_vs_baseline_inr": -67124
+      }
+    },
+    {
+      "seed": 849,
+      "kind": "coolant_degradation",
+      "severity": 0.57,
+      "true_risk_none": 0.4332753849,
+      "twin_pred_none": 0.709981367,
+      "baseline_pred_none": 0.9694681891,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0686999769,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.081702084,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.3192899385,
+      "brier_baseline": 0.5267365633,
+      "oracle_feasible": true,
+      "oracle_cost": 5.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2498715054,
+      "twin_plan": "coolant_pressure +7%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1644034637,
+      "twin_pred_risk": 0.3035427559,
+      "twin_cost": 7.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2689,
+          "saved_inr": 443639,
+          "intervention_cost_inr": 7000,
+          "net_inr": 436639
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.3646,
+          "saved_inr": 601549,
+          "intervention_cost_inr": 20000,
+          "net_inr": 581549
+        },
+        "extra_saved_vs_baseline_inr": -144911
+      }
+    },
+    {
+      "seed": 886,
+      "kind": "coolant_degradation",
+      "severity": 0.8,
+      "true_risk_none": 0.5620875731,
+      "twin_pred_none": 0.7118816942,
+      "baseline_pred_none": 0.7806393121,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 20.0,
+      "baseline_true_risk": 0.0863652624,
+      "baseline_cost": 20.0,
+      "baseline_pred_risk": 0.1263589232,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "coolant_pressure",
+      "true_root_cause": "coolant_pressure",
+      "brier_twin": 0.2624053259,
+      "brier_baseline": 0.2857270623,
+      "oracle_feasible": true,
+      "oracle_cost": 4.0,
+      "oracle_var": "coolant_pressure",
+      "oracle_true_risk": 0.2818309503,
+      "twin_plan": "coolant_pressure +10%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1112421955,
+      "twin_pred_risk": 0.2779095293,
+      "twin_cost": 10.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.4508,
+          "saved_inr": 743895,
+          "intervention_cost_inr": 10000,
+          "net_inr": 733895
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.4757,
+          "saved_inr": 784942,
+          "intervention_cost_inr": 20000,
+          "net_inr": 764942
+        },
+        "extra_saved_vs_baseline_inr": -31047
+      }
+    },
+    {
+      "seed": 776,
+      "kind": "load_spike",
+      "severity": 0.63,
+      "true_risk_none": 0.2414266027,
+      "twin_pred_none": 0.2568988595,
+      "baseline_pred_none": 0.0096915127,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 3.6308849713,
+      "baseline_true_risk": 0.1588057666,
+      "baseline_cost": 3.6308849713,
+      "baseline_pred_risk": 0.1651659327,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2005129884,
+      "brier_baseline": 0.271397955,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.2442256256,
+      "twin_plan": "coolant_pressure +20% & load -4%",
+      "twin_vars": "coolant_pressure,load",
+      "twin_true_risk": 0.0621208969,
+      "twin_pred_risk": 0.029301946,
+      "twin_cost": 32.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.1793,
+          "saved_inr": 295854,
+          "intervention_cost_inr": 32000,
+          "net_inr": 263854
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0826,
+          "saved_inr": 136324,
+          "intervention_cost_inr": 3631,
+          "net_inr": 132693
+        },
+        "extra_saved_vs_baseline_inr": 131161
+      }
+    },
+    {
+      "seed": 850,
+      "kind": "load_spike",
+      "severity": 0.78,
+      "true_risk_none": 0.289430303,
+      "twin_pred_none": 0.2098987173,
+      "baseline_pred_none": 0.0071348887,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 0.69548934,
+      "baseline_true_risk": 0.2333696712,
+      "baseline_cost": 0.69548934,
+      "baseline_pred_risk": 0.2324364237,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.231656301,
+      "brier_baseline": 0.3187703453,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.2958017592,
+      "twin_plan": "coolant_pressure +20%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.0526014899,
+      "twin_pred_risk": 0.0354043875,
+      "twin_cost": 20.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.2368,
+          "saved_inr": 390768,
+          "intervention_cost_inr": 20000,
+          "net_inr": 370768
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0561,
+          "saved_inr": 92500,
+          "intervention_cost_inr": 695,
+          "net_inr": 91805
+        },
+        "extra_saved_vs_baseline_inr": 278963
+      }
+    },
+    {
+      "seed": 887,
+      "kind": "load_spike",
+      "severity": 0.95,
+      "true_risk_none": 0.295511058,
+      "twin_pred_none": 0.4100636388,
+      "baseline_pred_none": 0.0092728226,
+      "baseline_var": "coolant_pressure",
+      "baseline_top_feature": "bearing_wear",
+      "baseline_delta": 0.8857010699,
+      "baseline_true_risk": 0.2507974403,
+      "baseline_cost": 0.8857010699,
+      "baseline_pred_risk": 0.3593063932,
+      "ineffective_reported": [
+        "coolant_flow",
+        "rpm",
+        "lubricant_level",
+        "vibration"
+      ],
+      "postmortem_top": "load",
+      "true_root_cause": "load",
+      "brier_twin": 0.2245123076,
+      "brier_baseline": 0.3076083497,
+      "oracle_feasible": true,
+      "oracle_cost": 0.5,
+      "oracle_var": "lubricant_level",
+      "oracle_true_risk": 0.297695,
+      "twin_plan": "coolant_pressure +5%",
+      "twin_vars": "coolant_pressure",
+      "twin_true_risk": 0.1599121906,
+      "twin_pred_risk": 0.1842392808,
+      "twin_cost": 5.0,
+      "twin_safe": true,
+      "impact": {
+        "assumptions": {
+          "downtime_hours": 6.0,
+          "downtime_cost_per_hour_inr": 250000.0,
+          "repair_cost_inr": 150000.0,
+          "cost_per_failure_inr": 1650000.0,
+          "inr_per_intervention_cost_unit": 1000.0
+        },
+        "causaltwin": {
+          "failures_prevented": 0.1356,
+          "saved_inr": 223738,
+          "intervention_cost_inr": 5000,
+          "net_inr": 218738
+        },
+        "shap_baseline": {
+          "failures_prevented": 0.0447,
+          "saved_inr": 73777,
+          "intervention_cost_inr": 886,
+          "net_inr": 72892
+        },
+        "extra_saved_vs_baseline_inr": 145846
+      }
+    }
+  ]
+}

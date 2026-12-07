@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "fault": "IDV(4) reactor cooling water inlet temperature (step)",
+      "true_cause": "xmeas_21 / xmv_10",
+      "top_cause": "xmv_10",
+      "hit": true,
+      "causal_hit_rate": 1.0,
+      "deviation_baseline_hit_rate": 1.0,
+      "runs": 10
+    },
+    {
+      "fault": "IDV(11) reactor cooling water inlet temperature (random)",
+      "true_cause": "xmeas_21 / xmv_10",
+      "top_cause": "xmv_10",
+      "hit": true,
+      "causal_hit_rate": 1.0,
+      "deviation_baseline_hit_rate": 1.0,
+      "runs": 10
+    },
+    {
+      "fault": "IDV(5) condenser cooling water inlet temperature (step)",
+      "true_cause": "xmeas_22 / xmv_11",
+      "top_cause": "xmeas_19",
+      "hit": false,
+      "causal_hit_rate": 0.0,
+      "deviation_baseline_hit_rate": 0.0,
+      "runs": 10
+    },
+    {
+      "fault": "IDV(12) condenser cooling water inlet temperature (random)",
+      "true_cause": "xmeas_22 / xmv_11",
+      "top_cause": "xmeas_11",
+      "hit": false,
+      "causal_hit_rate": 0.0,
+      "deviation_baseline_hit_rate": 0.3,
+      "runs": 10
+    },
+    {
+      "fault": "IDV(6) A feed loss",
+      "true_cause": "xmeas_1 / xmv_3",
+      "top_cause": "xmeas_1",
+      "hit": true,
+      "causal_hit_rate": 1.0,
+      "deviation_baseline_hit_rate": 1.0,
+      "runs": 10
+    },
+    {
+      "fault": "IDV(7) C header pressure loss",
+      "true_cause": "xmeas_4 / xmv_4",
+      "top_cause": "xmv_4",
+      "hit": true,
+      "causal_hit_rate": 1.0,
+      "deviation_baseline_hit_rate": 1.0,
+      "runs": 10
+    }
+  ],
+  "accuracy": 0.6666666666666666,
+  "baseline_accuracy": 0.7166666666666667,
+  "note": "Top-1 root-cause hit rate over 6 faults x 10 runs: mechanism-residual 67% vs raw-deviation baseline 72%. Ground truth is an approximate reading of the Downs & Vogel disturbance list; own PC1+MCI graph, ridge mechanisms."
+}

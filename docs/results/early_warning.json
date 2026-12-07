@@ -1,0 +1,92 @@
+{
+  "method": "robust z-score vs a healthy reference window; |z|>=6.0 for 5 consecutive steps",
+  "healthy_runs": 20,
+  "healthy_runs_with_a_warning": 8,
+  "false_alarm_rate": 0.4,
+  "by_fault_kind": {
+    "coolant_degradation": {
+      "runs_that_alarmed": 20,
+      "runs": 20,
+      "runs_with_early_warning": 15,
+      "median_lead_steps": 5.0,
+      "leads": [
+        4,
+        2,
+        5,
+        4,
+        0,
+        6,
+        6,
+        10,
+        0,
+        10,
+        1,
+        0,
+        0,
+        5,
+        6,
+        9,
+        5,
+        5,
+        6,
+        0
+      ]
+    },
+    "load_spike": {
+      "runs_that_alarmed": 14,
+      "runs": 20,
+      "runs_with_early_warning": 13,
+      "median_lead_steps": 37.0,
+      "leads": [
+        3,
+        48,
+        58,
+        28,
+        45,
+        17,
+        51,
+        51,
+        27,
+        39,
+        35,
+        48,
+        0,
+        7
+      ]
+    },
+    "lubricant_leak": {
+      "runs_that_alarmed": 0,
+      "runs": 20,
+      "runs_with_early_warning": 0,
+      "median_lead_steps": null,
+      "leads": []
+    },
+    "bearing_wear_acceleration": {
+      "runs_that_alarmed": 18,
+      "runs": 20,
+      "runs_with_early_warning": 18,
+      "median_lead_steps": 104.0,
+      "leads": [
+        58,
+        55,
+        173,
+        111,
+        155,
+        56,
+        58,
+        58,
+        539,
+        97,
+        61,
+        38,
+        145,
+        207,
+        137,
+        121,
+        93,
+        119
+      ]
+    }
+  },
+  "limitations": "One step is one simulated minute. Slow daily ambient swings trigger some false alarms; warnings are sensor deviations, not causal diagnoses."
+}

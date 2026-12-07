@@ -1,0 +1,32 @@
+{
+ "model": "base",
+ "device": "cuda",
+ "n": 30,
+ "load_seconds": 6.71,
+ "faithful_rate": 0.0,
+ "invalid_rate": 1.0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_coverage": 0.775,
+ "outcomes": {
+  "markdown or a currency that the facts do not contain": 30
+ },
+ "acceptance_rate": 0.0,
+ "fault_accuracy": 0.9333333333333333,
+ "components_accuracy": 0.9333333333333333,
+ "intervention_accuracy": 0.3,
+ "unsupported_causal_claims": 0,
+ "total_causal_claims": 36,
+ "copies_of_training_answers": 0,
+ "outputs_with_causal_claims": 14,
+ "causal_faithfulness": 1.0,
+ "outputs_stating_direction": 9,
+ "direction_accuracy": 1.0,
+ "latency_s_median": 14.252906300011091,
+ "latency_s_p95": 20.139812600007282,
+ "perturbed_numbers": {
+  "n": 15,
+  "accepted_rate": 0.0,
+  "intervention_accuracy": 0.3333333333333333
+ },
+ "note": "Interim copy from the run log; the full outputs are written to narrator.json when the run ends."
+}

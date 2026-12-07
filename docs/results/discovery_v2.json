@@ -1,0 +1,44 @@
+{
+ "seeds": [
+  100,
+  101,
+  102,
+  103,
+  104
+ ],
+ "samples_per_seed": 6000,
+ "data": "synthetic (simulator)",
+ "own_vs_pcmci_edge_agreement": 0.3715310596882814,
+ "rows": [
+  {
+   "method": "own (deployed settings)",
+   "precision": 0.747979797979798,
+   "recall": 0.2857142857142857,
+   "f1": 0.4080150309460654,
+   "f1_sd": 0.03217196584724003,
+   "orientation_accuracy": 0.9333333333333333,
+   "stability_jaccard": 0.6344269619269619,
+   "seconds_per_run": 0.1
+  },
+  {
+   "method": "pcmci_plus",
+   "precision": 0.5020390733425857,
+   "recall": 0.5142857142857143,
+   "f1": 0.5039143206854345,
+   "f1_sd": 0.0649507196715437,
+   "orientation_accuracy": 1.0,
+   "stability_jaccard": 0.5248595748208844,
+   "seconds_per_run": 14.95
+  },
+  {
+   "method": "pcmci_plus + FDR (BH)",
+   "precision": 0.5455360748418361,
+   "recall": 0.47619047619047616,
+   "f1": 0.506489769121348,
+   "f1_sd": 0.051786798562423936,
+   "orientation_accuracy": 1.0,
+   "stability_jaccard": 0.6244623709623709,
+   "seconds_per_run": 16.87
+  }
+ ]
+}

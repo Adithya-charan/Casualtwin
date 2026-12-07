@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "method": "own_pc",
+      "edges": 4.2,
+      "precision": 0.905,
+      "recall": 0.171,
+      "f1": 0.279,
+      "shd": 18.0,
+      "skeleton_f1": 0.286,
+      "failure_path_recall": 0.055,
+      "seconds": 0.082
+    },
+    {
+      "method": "own_pc+constraints",
+      "edges": 4.6,
+      "precision": 0.905,
+      "recall": 0.19,
+      "f1": 0.307,
+      "shd": 17.6,
+      "skeleton_f1": 0.315,
+      "failure_path_recall": 0.109,
+      "seconds": 0.079
+    },
+    {
+      "method": "pc",
+      "edges": 14.2,
+      "precision": 0.443,
+      "recall": 0.295,
+      "f1": 0.351,
+      "shd": 22.8,
+      "skeleton_f1": 0.435,
+      "failure_path_recall": 0.145,
+      "seconds": 43.816
+    },
+    {
+      "method": "pcmci_plus",
+      "edges": 21.8,
+      "precision": 0.502,
+      "recall": 0.514,
+      "f1": 0.504,
+      "shd": 21.2,
+      "skeleton_f1": 0.621,
+      "failure_path_recall": 0.327,
+      "seconds": 18.861
+    }
+  ],
+  "note": "mean over 5 held-out simulator seeds; lagged-edge precision/recall/F1 and SHD vs the ground-truth DAG"
+}

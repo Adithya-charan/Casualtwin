@@ -1,0 +1,20 @@
+{
+ "hypotheses": 144,
+ "true": 47,
+ "supported": {
+  "n": 16,
+  "truly_causal": 13
+ },
+ "contradicted": {
+  "n": 102,
+  "truly_causal": 23
+ },
+ "insufficient_evidence": {
+  "n": 26,
+  "truly_causal": 11
+ },
+ "precision_supported": 0.8125,
+ "precision_contradicted": 0.7745098039215687,
+ "recall_of_true_links": 0.2765957446808511,
+ "base_rate_true": 0.3263888888888889
+}

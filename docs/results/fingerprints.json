@@ -1,0 +1,356 @@
+{
+ "summary": {
+  "library_size": 12,
+  "test_incidents": 40,
+  "early_matched": 39,
+  "early_correct_of_matched": 1.0,
+  "final_correct_of_all": 1.0,
+  "chance": 0.25,
+  "median_lead_s_when_correct": 960.0,
+  "n_lead": 11,
+  "by_kind": {
+   "coolant_degradation": {
+    "early_correct": 10,
+    "final_correct": 10,
+    "n": 10
+   },
+   "bearing_wear_acceleration": {
+    "early_correct": 10,
+    "final_correct": 10,
+    "n": 10
+   },
+   "load_spike": {
+    "early_correct": 9,
+    "final_correct": 10,
+    "n": 10
+   },
+   "lubricant_leak": {
+    "early_correct": 10,
+    "final_correct": 10,
+    "n": 10
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "coolant_degradation",
+   "seed": 12000,
+   "failed": false,
+   "early_kind": "coolant_degradation",
+   "lead_s": null,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12001,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 360,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12002,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 240,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12003,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 480,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12004,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 25080,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12005,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 960,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12006,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 1380,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12007,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 180,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12008,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 1200,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "coolant_degradation",
+   "seed": 12009,
+   "failed": true,
+   "early_kind": "coolant_degradation",
+   "lead_s": 540,
+   "final_kind": "coolant_degradation"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12100,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12101,
+   "failed": true,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": 4140,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12102,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12103,
+   "failed": true,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": 11520,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12104,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12105,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12106,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12107,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12108,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "bearing_wear_acceleration",
+   "seed": 12109,
+   "failed": false,
+   "early_kind": "bearing_wear_acceleration",
+   "lead_s": null,
+   "final_kind": "bearing_wear_acceleration"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12200,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12201,
+   "failed": false,
+   "early_kind": null,
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12202,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12203,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12204,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12205,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12206,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12207,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12208,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "load_spike",
+   "seed": 12209,
+   "failed": false,
+   "early_kind": "load_spike",
+   "lead_s": null,
+   "final_kind": "load_spike"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12300,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12301,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12302,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12303,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12304,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12305,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12306,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12307,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12308,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  },
+  {
+   "kind": "lubricant_leak",
+   "seed": 12309,
+   "failed": false,
+   "early_kind": "lubricant_leak",
+   "lead_s": null,
+   "final_kind": "lubricant_leak"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "library_size": 12,
+ "test_incidents": 40,
+ "early_matched": 38,
+ "early_correct_of_matched": 0.8421052631578947,
+ "final_correct_of_all": 0.925,
+ "chance": 0.25,
+ "median_lead_s_when_correct": 1440.0,
+ "n_lead": 10,
+ "by_kind": {
+  "coolant_degradation": {
+   "early_correct": 9,
+   "final_correct": 10,
+   "n": 10
+  },
+  "bearing_wear_acceleration": {
+   "early_correct": 9,
+   "final_correct": 10,
+   "n": 10
+  },
+  "load_spike": {
+   "early_correct": 7,
+   "final_correct": 9,
+   "n": 10
+  },
+  "lubricant_leak": {
+   "early_correct": 7,
+   "final_correct": 8,
+   "n": 10
+  }
+ }
+}
