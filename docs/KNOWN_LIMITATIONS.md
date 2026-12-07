@@ -1,5 +1,14 @@
 # Known limitations
 
+## Hosted demo on Vercel (2026-12-07; full list in [DEPLOYMENT.md](../DEPLOYMENT.md))
+
+- State is held in memory per server instance: not persistent, and not shared between instances.
+- Visitors on one instance share the simulated machine; there is no login. Editing safety limits, graph constraints,
+  refit and upload are locked.
+- No local language model; template explanations only.
+- Analysis is slow (a recommendation took 14–47 s in testing), so the simulated machine holds while it runs.
+- The Docker image was not re-verified and Playwright was not re-run after the deployment changes.
+
 ## Current status (2026-12-06; earlier bullets below are history unless they say otherwise)
 - **Assistant:** rule-based understanding (weighted patterns, entity extraction, previous-turn context), not a language model; it can misread unusual phrasing and then asks for clarification or says it did not understand. Equipment answers are textbook documentation, labelled as such, never telemetry. The Safety Guardian verdict is quoted from the backend and never upgraded. The assistant has no robot/CNC/conveyor state because the backend has none; it says so.
 - **Production line (3D):** a deterministic visual simulation. Only the factory machine has backend telemetry, causal model and risk. Inspection PASS/FAIL follows a fixed rule (every third part fails). The landing page stage shows the line from a fixed camera path; the production-line side card on `/twin` is labelled "Simulated telemetry".

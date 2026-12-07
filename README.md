@@ -16,7 +16,7 @@
 
 <img alt="No API keys" src="https://img.shields.io/badge/API_keys-none-22c55e"> <img alt="Runs offline" src="https://img.shields.io/badge/runs-fully_local-22c55e"> <img alt="Data" src="https://img.shields.io/badge/data-simulated-f59e0b"> <img alt="pytest" src="https://img.shields.io/badge/pytest-264_passed_(local_run)-informational"> <img alt="Playwright" src="https://img.shields.io/badge/Playwright-38_passed_(local_run)-informational">
 
-**[▶ Quick start](#installation-and-running-locally)** &nbsp;·&nbsp; **[📸 Screenshots](#screenshots)** &nbsp;·&nbsp; **[🧠 How it works](#architecture)** &nbsp;·&nbsp; **[📊 Results](#evaluation-results)** &nbsp;·&nbsp; **[⚠️ Limitations](#known-limitations)**
+**[🌐 Live demo](https://causaltwin-theta.vercel.app)** &nbsp;·&nbsp; **[▶ Quick start](#installation-and-running-locally)** &nbsp;·&nbsp; **[📸 Screenshots](#screenshots)** &nbsp;·&nbsp; **[🧠 How it works](#architecture)** &nbsp;·&nbsp; **[📊 Results](#evaluation-results)** &nbsp;·&nbsp; **[⚠️ Limitations](#known-limitations)**
 
 <img src="docs/assets/production-line.gif" alt="Recording of the simulated robotic production line in the 3D twin" width="760">
 
@@ -29,7 +29,8 @@
 CausalTwin learns a cause-and-effect graph from time-series data, separates real causes from mere correlations, simulates
 "what-if" interventions, and recommends the smallest intervention that prevents or mitigates a failure, with confidence
 scores, a Safety Guardian verdict and plain-language explanations. It runs entirely on your computer: **no API keys, no hosted
-models, no cloud services.**
+models, no cloud services needed.** A [hosted demo](https://causaltwin-theta.vercel.app) runs on Vercel with some differences
+(template explanations only, a few actions locked, state not persistent); see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 > **Everything in this repository is simulated.** All machine data comes from a stochastic simulator with a known ground-truth
 > causal graph. There is no connection to real industrial equipment, no PLC or plant integration, and the application never sends a
@@ -92,12 +93,12 @@ Backend packages (`backend/causaltwin/`): `simulator`, `ingestion`, `discovery`,
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.11+, NumPy, pandas, SciPy, scikit-learn, FastAPI, Pydantic, Uvicorn, WebSockets, DuckDB, PyArrow, ReportLab |
+| Backend | Python 3.11+, NumPy, pandas, SciPy, scikit-learn, FastAPI, Pydantic, Uvicorn, WebSockets, DuckDB (also for Parquet), ReportLab |
 | Causal and ML | own PC1+MCI discovery implementation, optional tigramite (PCMCI+) and causal-learn (PC), own SCM, LightGBM + SHAP baseline |
 | Optional local language model | Qwen3-0.6B (ungated) with a partially trained LoRA adapter, transformers / peft / PyTorch; optional llama-cpp-python runtime. Template text is the default |
 | Frontend | React 18, TypeScript, Vite 5, Tailwind CSS, Zustand, React Flow, Recharts, Framer Motion |
 | 3D | three.js, React Three Fiber, drei (procedural geometry, no external assets) |
-| Quality | pytest, ruff, mypy, Vitest, Playwright, GitHub Actions workflow (written; not run on GitHub yet) |
+| Quality | pytest, ruff, mypy, Vitest, Playwright, GitHub Actions (runs on every push), Vercel (hosted demo) |
 | Packaging | Docker and docker-compose (loopback-bound ports) |
 
 ## Building phases
@@ -411,6 +412,8 @@ Full list: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). The main ones
 
 ## Documentation
 
+- [DEPLOYMENT.md](DEPLOYMENT.md): hosted demo on Vercel, redeploying, limitations
+
 [SYSTEM_ARCHITECTURE](SYSTEM_ARCHITECTURE.md) · [RESEARCH_METHODOLOGY](RESEARCH_METHODOLOGY.md) · [CAUSAL_VALIDATION](CAUSAL_VALIDATION.md) · [EVALUATION_REPORT](EVALUATION_REPORT.md) · [API_DOCUMENTATION](API_DOCUMENTATION.md) · [DEMO_SCRIPT](DEMO_SCRIPT.md) · [DESIGN](DESIGN.md) · [PREEXISTING_WORK_DISCLOSURE](PREEXISTING_WORK_DISCLOSURE.md) · [Development phases](docs/DEVELOPMENT_PHASES.md) · [Installation](docs/INSTALLATION.md) · [Competition demo guide](docs/COMPETITION_DEMO_GUIDE.md) · [Testing report](docs/TESTING_REPORT.md) · [Final implementation report](docs/FINAL_IMPLEMENTATION_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Security review](docs/SECURITY_REVIEW.md) · [Docker verification](docs/DOCKER_VERIFICATION_REPORT.md) · [GPU performance](docs/GPU_PERFORMANCE_REPORT.md) · [Dependency audit](docs/DEPENDENCY_AUDIT.md) · [Innovation plan](docs/innovation-plan.md) · [Historical notes](docs/history)
 
 ## Credits & Disclosures
@@ -420,7 +423,7 @@ Third-party libraries, models and datasets used by this project:
 - NumPy, pandas, SciPy, scikit-learn: simulation and statistics
 - LightGBM, SHAP: the correlation baseline
 - pytest, ruff, mypy, pandas-stubs: quality tooling
-- FastAPI, Uvicorn, Pydantic, DuckDB, PyArrow, ReportLab: API, storage, PDF export
+- FastAPI, Uvicorn, Pydantic, DuckDB, ReportLab: API, storage, PDF export
 - tigramite, causal-learn: optional PCMCI+ / PC reference implementations
 - Qwen3-0.6B (Apache-2.0, ungated): local base model, used with a partially trained adapter
 - PyTorch, transformers, peft, bitsandbytes: local model training and inference

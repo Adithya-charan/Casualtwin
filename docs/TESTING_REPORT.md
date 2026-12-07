@@ -1,5 +1,37 @@
 # Testing report
 
+## Vercel deployment (2026-12-07, commit 4a05269, https://causaltwin-theta.vercel.app)
+
+Gate: GitHub Actions (ruff, mypy, full pytest on Python 3.11, TypeScript, build) passed on this commit for both branches.
+Vitest was run locally (42 passed). The full pytest suite did not complete on the development laptop at this stage because it
+ran out of memory; CI is the full-suite result. Playwright was not re-run after the deployment changes.
+
+Smoke test from outside Vercel, no cookies, one client:
+
+| Request | Status | Time |
+|---|---|---|
+| `/`, `/app`, `/app/overview`, `/app/graph`, `/app/safety`, `/app/assistant`, `/twin` | 200 | 0.14–0.99 s |
+| `/api/health`, `/api/ready`, `/api/status`, `/api/machines`, graphs, frames, metrics | 200 | 0.35–1.3 s |
+| `/api/integrity`, `/api/fleet`, `/api/fingerprints` | 200 | 4.5 s, 4.2 s, 8.3 s |
+| `/api/whatif`, `/api/ask`, `/api/recommend`, `/api/verify`, report PDF | 200 | 0.4–1.0 s |
+| `/api/diagnosis`, `/api/lab/analyse`, `/api/recommend?mode=robust` | 200 | 9.1 s, 6.1 s, 22.8 s |
+| Locked actions (5) | 403 | 0.35–1.2 s |
+| Out-of-range what-if; unknown path | 422; 404 | 0.4 s |
+
+- WebSocket: sensor frames after 1.6 s, fault detected after 2.6 s, root cause and recommendation after 42.3 s (30 steps/s).
+- Parallel load: 56 requests, 10 at a time, all 200 in each run; slowest 18.4 s, creating machines on new instances.
+- Cold start: the first request to a new preview deployment took 8.2 s; loading the model on an instance took 1.5–3.0 s.
+- Verification at the default speed: in 6 completed trials CausalTwin's fix prevented the failure (probability 0.21–0.23) and
+  the SHAP baseline's fix did not (0.96–0.97). One further attempt returned 409 and did not reproduce.
+- At 30 steps/s (five times the default) the final smoke run reported that CausalTwin's fix did **not** prevent the failure.
+- Browser (built-in Chromium): landing page, overview, 3D twin loaded and connected; no console errors from the current page loads.
+
+Defects found on the deployment and fixed before the final version: 503 "model is training" from newly started instances;
+requests stalling when several visitors triggered the landing scenario at once; an intermittent `CancelledError` and a log
+traceback when a WebSocket client left; the simulator running far ahead during slow analysis.
+
+---
+
 ## CURRENT RESULTS (final regression, 2026-12-06/07) — supersedes the older pass tables below, which are kept as history
 
 | Check | Result (actual) |

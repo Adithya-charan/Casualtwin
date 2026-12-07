@@ -16,7 +16,7 @@ The core pipeline (simulator → discovery → SCM → what-if → recommender �
 | LightGBM, SHAP | correlation baseline | MIT |
 | tigramite | PCMCI+ reference method | GPL-3.0 |
 | causal-learn | PC reference method | MIT |
-| FastAPI, Uvicorn, Pydantic, DuckDB, PyArrow, ReportLab, httpx | API, storage, PDF | MIT/BSD/Apache-2.0 (ReportLab BSD) |
+| FastAPI, Uvicorn, Pydantic, DuckDB, ReportLab, httpx | API, storage, PDF | MIT/BSD/Apache-2.0 (ReportLab BSD) |
 | PyTorch, transformers, peft, bitsandbytes | QLoRA fine-tune (not completed); partial adapter used for the diagnosis paragraph | BSD/Apache-2.0/MIT |
 | Qwen3-0.6B | base model for the unfinished fine-tune, whose partial adapter writes the diagnosis paragraph; ungated | Apache-2.0 |
 | React, Vite, Tailwind, Zustand, Framer Motion, React Flow, Recharts, Three.js, React Three Fiber, drei, dagre, lucide-react | dashboard | MIT |
