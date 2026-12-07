@@ -28,3 +28,4 @@ real creation timestamps. Nothing here is back-dated, and no commit date should 
 
 - It is not a record of when features were written or in which order. The project directory had no Git history before 2026-12-07.
 - It does not claim that each commit builds or passes tests by itself; see above.
+- A later, seventh commit adds the project logo, screenshots, the recorded GIF and the interactive README for publication. It is not one of the six phases.

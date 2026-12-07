@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-label="CausalTwin: causal digital twin">
+  <rect width="720" height="180" rx="20" fill="#0b0d11"/>
+  <rect x="1" y="1" width="718" height="178" rx="19" fill="none" stroke="#262b35" stroke-width="2"/>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef4444"/></marker>
+  </defs>
+  <!-- cause (cyan) -> mediator (violet) -> failure (red); the dashed line is a correlation that is not a cause -->
+  <line x1="62" y1="90" x2="118" y2="55" stroke="#22d3ee" stroke-width="4" marker-end="url(#a1)"/>
+  <line x1="138" y1="62" x2="138" y2="112" stroke="#ef4444" stroke-width="4" marker-end="url(#a2)"/>
+  <line x1="64" y1="97" x2="124" y2="122" stroke="#6b7280" stroke-width="3" stroke-dasharray="5 6"/>
+  <circle cx="50" cy="92" r="17" fill="#22d3ee"/>
+  <circle cx="138" cy="44" r="15" fill="#a78bfa"/>
+  <circle cx="138" cy="134" r="15" fill="#ef4444"/>
+  <text x="190" y="96" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="64" font-weight="700" fill="#f4f5f7">Causal<tspan fill="#22d3ee">Twin</tspan></text>
+  <text x="193" y="132" font-family="Consolas,Menlo,monospace" font-size="17" letter-spacing="3" fill="#9aa3b2">WHY IT FAILS · WHAT PREVENTS IT</text>
+</svg>

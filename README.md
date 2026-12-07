@@ -1,6 +1,30 @@
-# CausalTwin
+<div align="center">
 
-**A Causal Digital Twin AI that finds *why* a machine is failing, not just *that* it will fail.**
+<img src="docs/assets/logo.svg" alt="CausalTwin logo" width="620">
+
+### A Causal Digital Twin AI that finds *why* a machine is failing, not just *that* it will fail
+
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+  <img alt="React 18" src="https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white">
+  <img alt="DuckDB" src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white">
+
+<img alt="No API keys" src="https://img.shields.io/badge/API_keys-none-22c55e"> <img alt="Runs offline" src="https://img.shields.io/badge/runs-fully_local-22c55e"> <img alt="Data" src="https://img.shields.io/badge/data-simulated-f59e0b"> <img alt="pytest" src="https://img.shields.io/badge/pytest-264_passed_(local_run)-informational"> <img alt="Playwright" src="https://img.shields.io/badge/Playwright-38_passed_(local_run)-informational">
+
+**[▶ Quick start](#installation-and-running-locally)** &nbsp;·&nbsp; **[📸 Screenshots](#screenshots)** &nbsp;·&nbsp; **[🧠 How it works](#architecture)** &nbsp;·&nbsp; **[📊 Results](#evaluation-results)** &nbsp;·&nbsp; **[⚠️ Limitations](#known-limitations)**
+
+<img src="docs/assets/production-line.gif" alt="Recording of the simulated robotic production line in the 3D twin" width="760">
+
+<sub>Recorded from the running application: the simulated six-axis arm, CNC cell and inspection station on the <code>/twin</code> page (frames played faster than real time).</sub>
+
+</div>
+
+---
 
 CausalTwin learns a cause-and-effect graph from time-series data, separates real causes from mere correlations, simulates
 "what-if" interventions, and recommends the smallest intervention that prevents or mitigates a failure, with confidence
@@ -10,6 +34,13 @@ models, no cloud services.**
 > **Everything in this repository is simulated.** All machine data comes from a stochastic simulator with a known ground-truth
 > causal graph. There is no connection to real industrial equipment, no PLC or plant integration, and the application never sends a
 > command to a machine. The robotic production line in the 3D view is a visual simulation. Results are not industrially validated.
+
+<details>
+<summary><b>📚 Table of contents</b></summary>
+
+[Problem](#problem) · [Solution](#solution) · [Architecture](#architecture) · [Technology stack](#technology-stack) · [Building phases](#building-phases) · [Core AI capabilities](#core-ai-capabilities) · [Digital twin](#industrial-digital-twin-functionality) · [Production line](#robot-production-line-workflow) · [Installation](#installation-and-running-locally) · [Testing](#testing) · [Screenshots](#screenshots) · [Results](#evaluation-results) · [Counterfactual layer](#counterfactual-and-reliability-layer) · [Correlation trap](#the-correlation-trap-result) · [Limitations](#known-limitations) · [Future work](#future-improvements) · [Documentation](#documentation) · [Credits](#credits--disclosures)
+
+</details>
 
 ## Problem
 
@@ -27,13 +58,28 @@ recommendations are then applied to forks of the true simulator to check which o
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  A[Factory simulator<br/>known ground truth] --> B[Ingestion<br/>DuckDB]
+  B --> C[Causal discovery<br/>own PC1+MCI + bootstrap]
+  C --> D[Structural causal model]
+  D --> E[What-If<br/>do operator]
+  E --> F[Recommender<br/>smallest fix]
+  F --> G{Safety Guardian}
+  B --> H[LightGBM + SHAP<br/>baseline]
+  H -. compared in the simulator .-> F
+  G --> I[Explanations<br/>facts, template, number validator]
+  I --> J[FastAPI + WebSocket]
+  J --> K[React + Three.js dashboard]
 ```
-simulator -> ingestion -> discovery (own PC + MCI, bootstrap) -> SCM -> what-if -> recommender -> Safety Guardian
-                                                                           |            |
-                                  SHAP baseline (comparison) ---------------+            v
-                                                          explain (facts -> template/LLM -> number validator)
-                                                                           v
-                                                         FastAPI + WebSocket -> React / Three.js dashboard
+
+**The idea in one picture** (the dotted link is a correlation, not a cause):
+
+```mermaid
+flowchart LR
+  P((Coolant pressure<br/>root cause)) --> M((Motor current)) --> F((Failure))
+  M --> T((Temperature<br/>symptom))
+  T -. correlated, not causal .- F
 ```
 
 Backend packages (`backend/causaltwin/`): `simulator`, `ingestion`, `discovery`, `scm`, `whatif`, `recommender`, `safety`, `baseline`,
@@ -56,8 +102,8 @@ Backend packages (`backend/causaltwin/`): `simulator`, `ingestion`, `discovery`,
 ## Building phases
 
 The project was built in six phases. **These are reconstructed development milestones that group the existing code by theme; they are
-not historical Git commits** (the repository history starts with the six commits of this first publication, created on the day of
-publication). Detailed file mapping: [docs/DEVELOPMENT_PHASES.md](docs/DEVELOPMENT_PHASES.md).
+not historical Git commits** (the repository history starts with six phase commits created on the day of first
+publication, followed by a documentation commit). Detailed file mapping: [docs/DEVELOPMENT_PHASES.md](docs/DEVELOPMENT_PHASES.md).
 
 | Phase | Milestone |
 |---|---|
@@ -95,8 +141,11 @@ publication). Detailed file mapping: [docs/DEVELOPMENT_PHASES.md](docs/DEVELOPME
 
 A six-axis robotic arm (closed-form inverse kinematics, joint limits, and unit-tested clearance checks against the station solids) runs a deterministic simulated cell:
 
-```
-Input conveyor -> robot pickup -> CNC loading -> processing -> unloading -> inspection station -> PASS: output conveyor / FAIL: reject bin
+```mermaid
+flowchart LR
+  A[Input conveyor] --> B[Robot pickup] --> C[CNC loading] --> D[Processing] --> E[Unloading] --> F{Inspection}
+  F -- PASS --> G[Output conveyor]
+  F -- FAIL --> H[Reject bin]
 ```
 
 The workpiece is attached to the gripper while carried and the cycle repeats. Inspection is a fixed rule (every third part fails), not a quality
@@ -107,6 +156,11 @@ There is no robot, CNC or conveyor telemetry in the backend. Evidence: [docs/lin
 ## Installation and running locally
 
 Requirements: Python 3.11+, Node.js 20+ (22 recommended), about 1.5 GB of disk, a current Chrome / Edge / Firefox. No GPU, no language model and no account is needed.
+
+```powershell
+git clone https://github.com/Adithya-charan/Casualtwin.git
+cd Casualtwin
+```
 
 Quick path (Windows PowerShell):
 
@@ -146,14 +200,68 @@ verified the landing page, the production line and navigation (screenshots below
 
 ## Screenshots
 
-Captured in headed Chrome on an NVIDIA RTX 3050 Laptop GPU (the 3D scene is simulated; no real equipment is shown).
+All images are captured from the running application in Chrome. Every value shown is **simulated**; click any image for full size.
 
-| | |
-|---|---|
-| ![Landing hero](docs/site-verification/01-landing-hero.png) | ![Landing production cell](docs/site-verification/02-landing-production-cell.png) |
-| ![Twin production line](docs/site-verification/03-twin-production-line.png) | ![Robot loading the CNC](docs/site-verification/04-twin-robot-loading-cnc.png) |
-| ![Inspection PASS](docs/site-verification/06-twin-inspection-pass.png) | ![Inspection FAIL](docs/site-verification/07-twin-inspection-fail.png) |
-| ![Full line after a run](docs/site-verification/08-twin-full-line-after-run.png) | ![Command Center](docs/site-verification/09-command-center.png) |
+<table>
+<tr>
+<td width="50%"><a href="docs/screenshots/overview-fault.jpg"><img src="docs/screenshots/overview-fault.jpg" alt="Overview during a fault"></a><br><sub><b>Overview during a fault</b>: 3D plant, live failure risk, time to failure and sensor streams</sub></td>
+<td width="50%"><a href="docs/screenshots/compare.jpg"><img src="docs/screenshots/compare.jpg" alt="The correlation trap"></a><br><sub><b>The correlation trap</b>: SHAP says cool the machine; CausalTwin says raise coolant pressure; both are verified in the simulator</sub></td>
+</tr>
+</table>
+
+In the captured incident the causal fix lowered verified risk from 76% to 36% (still above the 30% target) while the SHAP fix left it at 76%. Single runs vary; the benchmark figures are under [Evaluation results](#evaluation-results).
+
+<details open>
+<summary><b>🧠 Causal analysis</b></summary>
+
+<table>
+<tr>
+<td width="50%"><a href="docs/screenshots/causal-graph.jpg"><img src="docs/screenshots/causal-graph.jpg" alt="Causal graph"></a><br><sub><b>Causal graph</b>: links learned from healthy history, with lags</sub></td>
+<td width="50%"><a href="docs/screenshots/what-if.jpg"><img src="docs/screenshots/what-if.jpg" alt="What-If simulator"></a><br><sub><b>What-If simulator</b>: predicted risk, side effects and trajectories</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/screenshots/counterfactual.jpg"><img src="docs/screenshots/counterfactual.jpg" alt="Counterfactual analysis"></a><br><sub><b>Counterfactual analysis</b>: Preventability Window and Multiverse branches</sub></td>
+<td width="50%"><a href="docs/screenshots/metrics.jpg"><img src="docs/screenshots/metrics.jpg" alt="Evaluation metrics"></a><br><sub><b>Evaluation metrics</b>: recorded results, including unfavourable ones</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>🛡️ Safety and reliability</b></summary>
+
+<table>
+<tr>
+<td width="50%"><a href="docs/screenshots/safety-guardian.jpg"><img src="docs/screenshots/safety-guardian.jpg" alt="Safety Guardian"></a><br><sub><b>Safety Guardian</b>: human review or rejection, with reasons</sub></td>
+<td width="50%"><a href="docs/screenshots/assistant.jpg"><img src="docs/screenshots/assistant.jpg" alt="Grounded assistant"></a><br><sub><b>Grounded assistant</b>: every answer names the engine it came from</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/screenshots/sensor-integrity.jpg"><img src="docs/screenshots/sensor-integrity.jpg" alt="Sensor Truth Check"></a><br><sub><b>Sensor Truth Check</b>: real change or lying sensor?</sub></td>
+<td width="50%"><a href="docs/screenshots/fleet.jpg"><img src="docs/screenshots/fleet.jpg" alt="Fleet Causal Diff"></a><br><sub><b>Fleet Causal Diff</b>: which machine behaves differently</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>🏭 Landing page and 3D production line</b></summary>
+
+<table>
+<tr>
+<td width="50%"><a href="docs/site-verification/01-landing-hero.png"><img src="docs/site-verification/01-landing-hero.png" alt="Landing page"></a><br><sub><b>Landing page</b>: entry point to the twin and the Command Center</sub></td>
+<td width="50%"><a href="docs/site-verification/03-twin-production-line.png"><img src="docs/site-verification/03-twin-production-line.png" alt="Immersive twin"></a><br><sub><b>Immersive twin</b>: the full simulated line</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/site-verification/04-twin-robot-loading-cnc.png"><img src="docs/site-verification/04-twin-robot-loading-cnc.png" alt="CNC loading"></a><br><sub><b>CNC loading</b>: the robot places a part in the machine</sub></td>
+<td width="50%"><a href="docs/site-verification/06-twin-inspection-pass.png"><img src="docs/site-verification/06-twin-inspection-pass.png" alt="Inspection PASS"></a><br><sub><b>Inspection PASS</b>: part continues to the output conveyor</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="docs/site-verification/07-twin-inspection-fail.png"><img src="docs/site-verification/07-twin-inspection-fail.png" alt="Inspection FAIL"></a><br><sub><b>Inspection FAIL</b>: part goes to the reject bin</sub></td>
+<td width="50%"><a href="docs/site-verification/09-command-center.png"><img src="docs/site-verification/09-command-center.png" alt="Command Center"></a><br><sub><b>Command Center</b>: the dashboard entry</sub></td>
+</tr>
+</table>
+
+</details>
 
 ## Evaluation results
 
@@ -248,7 +356,8 @@ case for combined interventions and acting early (Tier A features 3 and 4).
   also required temperature to be a *non-cause*. The simulator follows the second rule: temperature is an effect of motor
   current and does not drive failure.
 
-### Simulator, baseline and evaluation modules (reference)
+<details>
+<summary><b>Simulator, baseline and evaluation modules (reference)</b></summary>
 
 **Simulator** (`backend/causaltwin/simulator/`): a steppable 14-variable factory line (one step =
 one minute) with a known ground-truth DAG of lagged edges, nonlinear mechanisms and noise.
@@ -274,6 +383,8 @@ its healthy level (capped at ±20%, the same budget the causal recommender gets)
 
 **Evaluation** (`evaluation/`): `verify` applies actions to a forked simulator; `oracle_sweep`
 tries every actionable single fix in the true system (the yardstick for the Day 3 recommender).
+
+</details>
 
 ## Known limitations
 
