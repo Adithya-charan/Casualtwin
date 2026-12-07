@@ -6,6 +6,7 @@ Run by ``[tool.vercel.scripts]`` in ``pyproject.toml``. Writes ``vercel_bundle/`
 from __future__ import annotations
 
 import ctypes.util
+import json
 import shutil
 import sys
 import time
@@ -32,7 +33,7 @@ def bundle_libgomp() -> None:
 
 def main() -> None:
     warnings.filterwarnings("ignore")
-    from causaltwin.api.service import TwinService
+    from causaltwin.api.service import TwinService, jsonable
     from causaltwin.hierarchy import LIVE_MACHINE, LIVE_MACHINES, LIVE_SEEDS
 
     shutil.rmtree(vercel_settings.BUNDLE, ignore_errors=True)
@@ -42,6 +43,8 @@ def main() -> None:
     service = TwinService(vercel_settings.production_config(str(vercel_settings.BUNDLE)))
     service.train(use_cache=False)
     print(f"trained {LIVE_MACHINE} ({time.perf_counter() - start:.0f}s)", flush=True)
+    recorded = jsonable(service.recorded_scenario())  # the landing page's replay
+    (vercel_settings.BUNDLE / "scenario.json").write_text(json.dumps(recorded), encoding="utf-8")
     _, library = service.memory()  # seeds the simulated incident library
     for machine in LIVE_MACHINES:
         if machine != LIVE_MACHINE:

@@ -6,6 +6,7 @@ recycles the instance; the frontend then reconnects to a freshly started machine
 
 from __future__ import annotations
 
+import json
 import logging
 import shutil
 import tempfile
@@ -51,6 +52,9 @@ service = TwinService(config)
 # Load before serving: otherwise a freshly started instance answers 503 while others work.
 _started = time.perf_counter()
 service.train()
+_scenario = vercel_settings.BUNDLE / "scenario.json"
+if _scenario.exists():
+    service.load_scenario(json.loads(_scenario.read_text(encoding="utf-8")))
 log.warning("instance ready: model loaded in %.1f s", time.perf_counter() - _started)  # warning: visible in logs
 
 app = create_app(config, service=service)

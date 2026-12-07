@@ -165,6 +165,7 @@ class TwinService:
         self._memory_lock = threading.RLock()
         self.memory_path: Path | None = None  # override for tests; default is under the data directory
         self._scenario: dict[str, Any] | None = None
+        self._scenario_lock = threading.Lock()
         self.uploaded: dict[str, Any] | None = None
         self.loop: asyncio.AbstractEventLoop | None = None
         self._t = 0
@@ -948,6 +949,10 @@ class TwinService:
         out["model_status"] = {"llm_available": self.llm.available, "llm_error": self.llm.error, "explanation_source": "template_or_structured"}
         return out
 
+    def load_scenario(self, recorded: dict[str, Any]) -> None:
+        """Reuse a recording made earlier from this model (a host's build step)."""
+        self._scenario = recorded
+
     def recorded_scenario(self) -> dict[str, Any]:
         """A real, recorded simulation for the landing page (cached): fault, SHAP fix vs causal fix.
 
@@ -955,6 +960,10 @@ class TwinService:
         then rolls the true simulator forward under no action, the SHAP baseline's fix and
         CausalTwin's fix. Every number comes from the simulator or the twin; nothing is scripted.
         """
+        with self._scenario_lock:  # concurrent first visitors must not each record it
+            return self._record_scenario()
+
+    def _record_scenario(self) -> dict[str, Any]:
         assert self.twin is not None and self.baseline is not None
         if self._scenario is not None:
             return self._scenario
