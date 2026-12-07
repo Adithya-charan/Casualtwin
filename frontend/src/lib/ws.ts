@@ -127,6 +127,9 @@ function signed(x: number): string {
   return `${x > 0 ? "+" : ""}${x.toFixed(0)}%`;
 }
 
+// delays grow to 8 s, so this is about five minutes of trying before the user has to press Retry
+export const MAX_RECONNECTS = 40;
+
 /** Open the stream; each call owns its socket so React StrictMode's double mount cannot leave a duplicate. */
 export function startStream(): () => void {
   let stopped = false;
@@ -155,6 +158,7 @@ export function startStream(): () => void {
       if (stopped) return;
       retry += 1;
       useSimStore.getState().setConnection(retry > 6 ? "disconnected" : "reconnecting");
+      if (retry > MAX_RECONNECTS) return;
       timer = window.setTimeout(connect, Math.min(8000, 500 * 2 ** retry));
     };
     ws.onerror = () => ws.close();

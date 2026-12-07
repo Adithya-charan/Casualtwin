@@ -5,6 +5,8 @@ import { startStream } from "./ws";
 import { useGraphStore, useInterventionStore, useSimStore, useTwinStore } from "../state/stores";
 import { componentOfVariable } from "../twin/componentMap";
 
+const MAX_STATUS_FAILURES = 60; // two minutes or more; then the user decides with Retry
+
 /** Load backend state once the model is ready and keep derived stores in sync with incidents. */
 export function useBackendBootstrap(opts: { analysis?: boolean } = {}): { error: string | null; retry: () => void } {
   const analysis = opts.analysis ?? true;
@@ -15,15 +17,21 @@ export function useBackendBootstrap(opts: { analysis?: boolean } = {}): { error:
   const ready = status?.ready ?? false;
   const incident = status?.incident ?? null;
 
-  useEffect(() => startStream(), []);
+  useEffect(() => startStream(), [nonce]); // Retry opens a fresh socket
 
   // poll status until the model has finished training
   useEffect(() => {
     if (ready) return;
     let stop = false;
+    let failures = 0;
+    let busy = false;
+    let id: number | undefined;
     const tick = async (): Promise<void> => {
+      if (busy) return;
+      busy = true;
       try {
         const s = await api.status();
+        failures = 0;
         if (!stop) {
           useSimStore.getState().setStatus(s);
           setError(null);
@@ -34,10 +42,14 @@ export function useBackendBootstrap(opts: { analysis?: boolean } = {}): { error:
           await api.startMachine(activeMachine()).catch(() => undefined);
         }
         if (!stop) setError((e as Error).message);
+        failures += 1;
+        if (failures >= MAX_STATUS_FAILURES) window.clearInterval(id);
+      } finally {
+        busy = false;
       }
     };
     void tick();
-    const id = window.setInterval(() => void tick(), 2000);
+    id = window.setInterval(() => void tick(), 2000);
     return () => {
       stop = true;
       window.clearInterval(id);

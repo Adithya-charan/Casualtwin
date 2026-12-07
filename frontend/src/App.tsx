@@ -102,7 +102,7 @@ export default function App() {
   let body: ReactNode;
   if (!ready) {
     body = error && connection !== "connected" ? (
-      <ErrorState message={`${error}. Start the backend with: uvicorn causaltwin.api.main:app`} onRetry={retry} />
+      <ErrorState message={`${error}. ${import.meta.env.PROD ? "The server may still be starting; retry in a few seconds." : "Start the backend with: uvicorn causaltwin.api.main:app"}`} onRetry={retry} />
     ) : (
       <div className="mx-auto max-w-md p-10">
         <EmptyState title={`Backend is ${status?.status ?? "starting"}…`} hint="The twin trains its causal model on first launch (about 15 s, cached afterwards)." />

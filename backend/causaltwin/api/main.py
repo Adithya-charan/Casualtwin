@@ -753,11 +753,13 @@ def create_app(
                     await ws.receive_text()  # raises WebSocketDisconnect when the client leaves
 
             tasks = {asyncio.create_task(pump()), asyncio.create_task(listen())}
-            done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            _, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
             for task in pending:
                 task.cancel()
-            for task in done:
-                task.result()
+            # collect both outcomes: a client leaving can fail the sender and the receiver together
+            for outcome in await asyncio.gather(*tasks, return_exceptions=True):
+                if isinstance(outcome, Exception) and not isinstance(outcome, WebSocketDisconnect):
+                    raise outcome
         except WebSocketDisconnect:
             pass
         finally:

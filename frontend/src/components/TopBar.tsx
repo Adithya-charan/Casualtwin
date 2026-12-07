@@ -206,7 +206,7 @@ export function TopBar() {
       setBusy(false);
     }
   };
-  const c = CONN[connection];
+  const c = connection === "connected" && !status?.ready ? { tone: "warning" as const, text: "Initializing simulator…" } : CONN[connection];
   return (
     <header className="relative flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4">
       <div className="flex items-center gap-2 pr-2">
